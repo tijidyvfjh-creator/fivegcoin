@@ -1,0 +1,655 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5G COIN</title>
+
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: #080808;
+    color: #f5d477;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 18px;
+}
+
+.app {
+    max-width: 450px;
+    margin: auto;
+    text-align: center;
+}
+
+h1 {
+    font-size: 35px;
+    letter-spacing: 4px;
+    margin: 15px 0 8px;
+    color: #ffd45c;
+    text-shadow: 0 0 15px #9b6b13;
+}
+
+.subtitle {
+    color: #a99a76;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.panel {
+    background: linear-gradient(145deg, #1d1a12, #100f0c);
+    border: 1px solid #6f531c;
+    border-radius: 17px;
+    padding: 15px;
+    margin: 12px 0;
+    box-shadow: 0 5px 18px #000;
+}
+
+.balance {
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffdc75;
+    margin: 7px;
+    overflow-wrap: anywhere;
+}
+
+.vip {
+    color: #e8b94f;
+    font-weight: bold;
+    margin: 7px;
+}
+
+.stats {
+    display: flex;
+    justify-content: space-around;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.stat {
+    flex: 1;
+    background: #292316;
+    padding: 10px 5px;
+    border-radius: 10px;
+    font-size: 13px;
+}
+
+.coin-area {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 28px 0;
+}
+
+.coin {
+    width: 215px;
+    height: 215px;
+    border-radius: 50%;
+    border: 8px solid #a66d12;
+    background:
+        radial-gradient(circle at 35% 30%,
+        #fff0a6 0%,
+        #ffd45c 25%,
+        #d99119 65%,
+        #8c5108 100%);
+    color: #633c06;
+    font-size: 32px;
+    font-weight: 900;
+    box-shadow:
+        0 0 15px #d99b26,
+        0 0 35px #8d5c12,
+        inset 0 0 0 5px #ffe69a;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .1s;
+}
+
+.coin:active {
+    transform: scale(.93);
+}
+
+.coin.pop {
+    animation: pop .22s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.09); }
+    100% { transform: scale(1); }
+}
+
+.energy-bar {
+    height: 12px;
+    background: #292929;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 9px;
+}
+
+.energy-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #31a66b, #9ce879);
+    transition: width .2s;
+}
+
+.status {
+    min-height: 25px;
+    color: #ffe18a;
+    margin: 8px;
+    font-size: 14px;
+}
+
+button.menu-btn {
+    border: 1px solid #9a701e;
+    background: linear-gradient(135deg, #46320e, #211909);
+    color: #ffdc75;
+    border-radius: 11px;
+    padding: 13px 8px;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+button.menu-btn:active {
+    transform: scale(.97);
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0;
+}
+
+.section-title {
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: #ffda70;
+}
+
+.day-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+}
+
+.day {
+    border: 1px solid #73551b;
+    background: #211b10;
+    border-radius: 9px;
+    padding: 10px 2px;
+    font-size: 12px;
+}
+
+.day.active {
+    background: #725016;
+    color: white;
+    border-color: #ffda70;
+}
+
+.day.done {
+    background: #183b29;
+    border-color: #39865a;
+    color: #a6f0bd;
+}
+
+.item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 0;
+    border-bottom: 1px solid #40351d;
+    text-align: left;
+    font-size: 14px;
+}
+
+.item:last-child {
+    border-bottom: 0;
+}
+
+.item button {
+    min-width: 105px;
+}
+
+.small {
+    font-size: 12px;
+    color: #b8a77d;
+    margin-top: 5px;
+}
+
+.footer {
+    color: #756b54;
+    font-size: 11px;
+    padding: 15px 0;
+}
+
+</style>
+</head>
+
+<body>
+<div class="app">
+
+    <h1>5G COIN</h1>
+    <div class="subtitle">PREMIUM COIN GAME</div>
+
+    <div class="panel">
+        <div id="player">PLAYER</div>
+        <div class="balance" id="balance">0 COIN</div>
+        <div class="vip" id="vip">🥉 BRONZE VIP</div>
+
+        <div class="stats">
+            <div class="stat">
+                ⚡ ENERGIYA
+                <div id="energy">100 / 100</div>
+            </div>
+            <div class="stat">
+                👆 BOSISHLAR
+                <div id="taps">0</div>
+            </div>
+        </div>
+
+        <div class="energy-bar">
+            <div class="energy-fill" id="energyFill"></div>
+        </div>
+        <div class="small">Energiya har 2 soniyada tiklanadi</div>
+    </div>
+
+    <div class="coin-area">
+        <button class="coin" id="coin">
+            5G<br>COIN
+        </button>
+    </div>
+
+    <div class="status" id="status">Tangani bosib COIN yig'ing!</div>
+
+    <div class="menu">
+        <button class="menu-btn" onclick="openSection('bonus')">🎁 BONUS</button>
+        <button class="menu-btn" onclick="openSection('shop')">🛒 DO'KON</button>
+        <button class="menu-btn" onclick="openSection('tasks')">📋 TOPSHIRIQ</button>
+        <button class="menu-btn" onclick="openSection('profile')">👤 PROFIL</button>
+        <button class="menu-btn" onclick="showHelp()">❔ YORDAM</button>
+        <button class="menu-btn" onclick="resetNotice()">⚙️ SOZLAMA</button>
+    </div>
+
+    <div class="panel" id="bonus">
+        <div class="section-title">🎁 7 KUNLIK BONUS</div>
+        <div class="day-list" id="days"></div>
+        <button class="menu-btn" style="width:100%;margin-top:12px"
+                onclick="claimBonus()">BONUSNI OLISH</button>
+    </div>
+
+    <div class="panel" id="shop">
+        <div class="section-title">🛒 5G COIN DO'KONI</div>
+
+        <div class="item">
+            <div>
+                ⚡ Kuchaytirish
+                <div class="small">Har bosishda +1 COIN qo'shadi</div>
+            </div>
+            <button class="menu-btn" onclick="buyPower()" id="powerButton">
+                SOTIB OLISH
+            </button>
+        </div>
+
+        <div class="item">
+            <div>
+                🔋 Energiya
+                <div class="small">Energiyani 100 ga to'ldiradi</div>
+            </div>
+            <button class="menu-btn" onclick="buyEnergy()">
+                200 COIN
+            </button>
+        </div>
+    </div>
+
+    <div class="panel" id="tasks">
+        <div class="section-title">📋 KUNLIK TOPSHIRIQLAR</div>
+        <div id="taskList"></div>
+    </div>
+
+    <div class="panel" id="profile">
+        <div class="section-title">👤 O'YINCHI PROFILI</div>
+        <div id="profileInfo"></div>
+        <div class="item">
+            <input id="nameInput" maxlength="16"
+                placeholder="Ismingiz"
+                style="width:65%;padding:11px;border-radius:8px;background:#211b10;color:#ffe18a;border:1px solid #73551b">
+            <button class="menu-btn" onclick="saveName()">SAQLASH</button>
+        </div>
+    </div>
+
+    <div class="footer">
+        5G COIN • Virtual o'yin tangalari
+    </div>
+</div>
+
+<script>
+const tg = window.Telegram?.WebApp;
+if (tg) {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor("#080808");
+    tg.setBackgroundColor("#080808");
+}
+
+const KEY = "fivegcoin_web_v1";
+
+const defaultData = {
+    name: "PLAYER",
+    balance: 0,
+    energy: 100,
+    power: 1,
+    taps: 0,
+    best: 0,
+    streak: 0,
+    lastBonus: "",
+    lastEnergyTime: Date.now(),
+    taskDate: "",
+    dailyTaps: 0,
+    bonusClaimed: false,
+    upgradeBought: false,
+    taskClaimed: []
+};
+
+let data = {...defaultData};
+
+try {
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved) data = {...defaultData, ...saved};
+} catch (e) {}
+
+const amounts = [100, 200, 300, 400, 500, 700, 1000];
+
+function save() {
+    localStorage.setItem(KEY, JSON.stringify(data));
+}
+
+function today() {
+    return new Date().toISOString().slice(0, 10);
+}
+
+function yesterday() {
+    const d = new Date();
+    d.setDate(d.getDate() - 1);
+    return d.toISOString().slice(0, 10);
+}
+
+function checkDay() {
+    if (data.taskDate !== today()) {
+        data.taskDate = today();
+        data.dailyTaps = 0;
+        data.bonusClaimed = false;
+        data.upgradeBought = false;
+        data.taskClaimed = [];
+        save();
+    }
+}
+
+function vipName() {
+    if (data.balance >= 10000) return "💎 DIAMOND VIP";
+    if (data.balance >= 5000) return "🥇 GOLD VIP";
+    if (data.balance >= 1000) return "🥈 SILVER VIP";
+    return "🥉 BRONZE VIP";
+}
+
+function update() {
+    checkDay();
+
+    document.getElementById("player").textContent =
+        "PLAYER: " + data.name;
+
+    document.getElementById("balance").textContent =
+        data.balance.toLocaleString("en-US") + " COIN";
+
+    document.getElementById("vip").textContent = vipName();
+
+    document.getElementById("energy").textContent =
+        data.energy + " / 100";
+
+    document.getElementById("taps").textContent =
+        data.taps.toLocaleString("en-US");
+
+    document.getElementById("energyFill").style.width =
+        data.energy + "%";
+
+    document.getElementById("powerButton").textContent =
+        (data.power * 500) + " COIN";
+
+    document.getElementById("profileInfo").innerHTML =
+        "VIP: " + vipName() +
+        "<br><br>Balans: " + data.balance +
+        " COIN<br><br>Rekord: " + data.best +
+        " COIN<br><br>Jami bosishlar: " + data.taps +
+        "<br><br>Bonus ketma-ketligi: " + data.streak + " kun";
+
+    document.getElementById("nameInput").value = data.name;
+
+    renderDays();
+    renderTasks();
+    save();
+}
+
+function message(text) {
+    document.getElementById("status").textContent = text;
+}
+
+function tapCoin() {
+    if (data.energy <= 0) {
+        message("Energiya tiklanishini kuting!");
+        return;
+    }
+
+    data.balance += data.power;
+    data.energy--;
+    data.taps++;
+    data.dailyTaps++;
+
+    data.best = Math.max(data.best, data.balance);
+
+    const coin = document.getElementById("coin");
+    coin.classList.remove("pop");
+    void coin.offsetWidth;
+    coin.classList.add("pop");
+
+    message("+" + data.power + " COIN! ✨");
+
+    if (tg?.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred("light");
+    }
+
+    update();
+}
+
+document.getElementById("coin").addEventListener("click", tapCoin);
+
+function restoreEnergy() {
+    const now = Date.now();
+    const elapsed = Math.floor((now - data.lastEnergyTime) / 2000);
+
+    if (elapsed > 0) {
+        data.energy = Math.min(100, data.energy + elapsed);
+        data.lastEnergyTime += elapsed * 2000;
+        update();
+    }
+}
+
+setInterval(restoreEnergy, 1000);
+
+function renderDays() {
+    const box = document.getElementById("days");
+    box.innerHTML = "";
+
+    let nextDay = 0;
+
+    if (data.lastBonus === today()) {
+        nextDay = data.streak;
+    } else if (data.lastBonus === yesterday()) {
+        nextDay = data.streak % 7;
+    }
+
+    amounts.forEach((amount, i) => {
+        const div = document.createElement("div");
+        div.className = "day";
+
+        if (i < nextDay) div.classList.add("done");
+        if (i === nextDay) div.classList.add("active");
+
+        div.textContent = "KUN " + (i + 1) + "\n" + amount;
+        box.appendChild(div);
+    });
+}
+
+function claimBonus() {
+    if (data.lastBonus === today()) {
+        message("Bugungi bonus allaqachon olingan!");
+        return;
+    }
+
+    if (data.lastBonus === yesterday()) {
+        data.streak = (data.streak % 7) + 1;
+    } else {
+        data.streak = 1;
+    }
+
+    const amount = amounts[data.streak - 1];
+
+    data.balance += amount;
+    data.lastBonus = today();
+    data.bonusClaimed = true;
+
+    message("+" + amount + " COIN bonus olindi! 🎁");
+    update();
+}
+
+function buyPower() {
+    const cost = data.power * 500;
+
+    if (data.balance < cost) {
+        message("COIN yetarli emas!");
+        return;
+    }
+
+    data.balance -= cost;
+    data.power++;
+    data.upgradeBought = true;
+
+    message("Kuchaytirish sotib olindi!");
+    update();
+}
+
+function buyEnergy() {
+    if (data.balance < 200) {
+        message("COIN yetarli emas!");
+        return;
+    }
+
+    data.balance -= 200;
+    data.energy = 100;
+    data.lastEnergyTime = Date.now();
+
+    message("Energiya to'ldirildi!");
+    update();
+}
+
+function renderTasks() {
+    const box = document.getElementById("taskList");
+    box.innerHTML = "";
+
+    const tasks = [
+        {
+            name: "50 marta tanga bosish",
+            done: data.dailyTaps >= 50,
+            reward: 100
+        },
+        {
+            name: "Kunlik bonus olish",
+            done: data.bonusClaimed,
+            reward: 150
+        },
+        {
+            name: "Do'kondan kuchaytirish",
+            done: data.upgradeBought,
+            reward: 200
+        }
+    ];
+
+    tasks.forEach((task, index) => {
+        const row = document.createElement("div");
+        row.className = "item";
+
+        const text = document.createElement("span");
+        text.textContent = task.name + " — " + task.reward + " COIN";
+
+        const btn = document.createElement("button");
+        btn.className = "menu-btn";
+
+        const claimed = data.taskClaimed.includes(index);
+        btn.textContent = claimed ? "OLINDI ✓" : "OLISH";
+
+        btn.disabled = claimed || !task.done;
+        btn.style.opacity = btn.disabled ? ".55" : "1";
+
+        btn.onclick = () => {
+            if (!task.done || data.taskClaimed.includes(index)) return;
+
+            data.taskClaimed.push(index);
+            data.balance += task.reward;
+
+            message("+" + task.reward + " COIN mukofot!");
+            update();
+        };
+
+        row.append(text, btn);
+        box.appendChild(row);
+    });
+}
+
+function saveName() {
+    const name = document.getElementById("nameInput").value.trim();
+
+    if (!name) {
+        message("Ism kiriting!");
+        return;
+    }
+
+    data.name = name.slice(0, 16);
+    message("Profil saqlandi!");
+    update();
+}
+
+function openSection(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function showHelp() {
+    if (tg?.showAlert) {
+        tg.showAlert(
+            "5G COIN: Tangani bosing, bonus oling, topshiriqlarni bajaring va do'konda kuchingizni oshiring."
+        );
+    } else {
+        alert("Tangani bosing, bonus oling va topshiriqlarni bajaring!");
+    }
+}
+
+function resetNotice() {
+    message("O'yin ma'lumotlari avtomatik saqlanadi.");
+}
+
+checkDay();
+restoreEnergy();
+update();
+</script>
+</body>
+</html>
