@@ -339,6 +339,41 @@ if (tg) {
     tg.expand();
     tg.setHeaderColor("#080808");
     tg.setBackgroundColor("#080808");
+}const API_URL = "https://fivegcoin-backend.onrender.com";
+
+async function apiPost(path) {
+    if (!tg?.initData) {
+        throw new Error("Ilovani Telegram ichidan oching!");
+    }
+
+    const response = await fetch(API_URL + path, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            initData: tg.initData
+        })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error || "Server xatosi");
+    }
+
+    return result;
+}
+
+async function loginServer() {
+    try {
+        const result = await apiPost("/auth");
+        data.balance = result.user.balance;
+        update();
+        message("Serverga muvaffaqiyatli ulandingiz!");
+    } catch (error) {
+        message(error.message);
+    }
 }
 
 const KEY = "fivegcoin_web_v1";
