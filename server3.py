@@ -109,9 +109,29 @@ def verify_telegram(init_data):
         return None
 
 
+
+
 def get_user():
-    init_data = request.headers.get("X-Telegram-Init-Data")
-    return verify_telegram(init_data)
+    init_data = request.headers.get(
+        "X-Telegram-Init-Data", ""
+    )
+
+    if not init_data:
+        app.logger.warning(
+            "AUTH DEBUG: initData header yo'q"
+        )
+        return None
+
+    user = verify_telegram(init_data)
+
+    if not user:
+        app.logger.warning(
+            "AUTH DEBUG: Telegram tekshiruvi muvaffaqiyatsiz"
+        )
+        return None
+
+    app.logger.info("AUTH DEBUG: Telegram tekshiruvi OK")
+    return user
 
 
 def refresh_energy(user_id):
