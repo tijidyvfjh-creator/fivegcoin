@@ -84,12 +84,12 @@ def verify_telegram(init_data):
             f"{key}={value}" for key, value in sorted(data.items())
         )
 
-        secret_key = hmac.new(
-            b"WebAppData",
-            BOT_TOKEN.encode(),
-            hashlib.sha256
-        ).digest()
-
+        
+secret_key = hmac.new(
+    BOT_TOKEN.encode(),
+    b"WebAppData",
+    hashlib.sha256
+).digest()
         calculated = hmac.new(
             secret_key,
             check_string.encode(),
