@@ -9,436 +9,455 @@
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080808;color:#f5d477;font-family:Arial,sans-serif;min-height:100vh;padding:18px}
-.app{max-width:450px;margin:auto;text-align:center}
-h1{font-size:35px;letter-spacing:4px;margin:15px 0 8px;color:#ffd45c}
-.subtitle{color:#a99a76;font-size:13px;margin-bottom:20px}
-.panel{background:linear-gradient(145deg,#1d1a12,#100f0c);border:1px solid #6f531c;border-radius:17px;padding:15px;margin:12px 0}
-.balance{font-size:27px;font-weight:bold;color:#ffdc75;margin:7px;overflow-wrap:anywhere}
-.stats{display:flex;justify-content:space-around;gap:8px;margin-top:12px}
-.stat{flex:1;background:#292316;padding:10px 5px;border-radius:10px;font-size:13px}
-.coin-area{display:flex;justify-content:center;align-items:center;padding:28px 0}
-.coin{width:215px;height:215px;border-radius:50%;border:8px solid #a66d12;background:radial-gradient(circle at 35% 30%,#fff0a6,#ffd45c 25%,#d99119 65%,#8c5108);color:#633c06;font-size:32px;font-weight:900;box-shadow:0 0 15px #d99b26,0 0 35px #8d5c12,inset 0 0 0 5px #ffe69a;cursor:pointer}
-.coin:active{transform:scale(.93)}
-.energy-bar{height:12px;background:#292929;border-radius:20px;overflow:hidden;margin-top:9px}
-.energy-fill{height:100%;width:100%;background:linear-gradient(90deg,#31a66b,#9ce879)}
-.status{min-height:25px;color:#ffe18a;margin:8px;font-size:14px;overflow-wrap:anywhere}
-.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
-button.menu-btn{border:1px solid #9a701e;background:linear-gradient(135deg,#46320e,#211909);color:#ffdc75;border-radius:11px;padding:13px 8px;font-weight:bold;font-size:13px;cursor:pointer}
+body{background:#080808;color:#f5f5f5;font-family:Arial,sans-serif;min-height:100vh}
+header{padding:20px;text-align:center;border-bottom:1px solid #302509}
+.logo{font-size:27px;font-weight:900;color:#e8bd45;letter-spacing:2px}
+.subtitle{font-size:10px;color:#888;margin-top:5px;letter-spacing:2px}
+.balance-box{margin:18px 15px;padding:20px;text-align:center;background:#15130e;border:1px solid #57451c;border-radius:16px}
+.small{color:#aaa;font-size:13px}
+.balance{font-size:35px;color:#f2c94c;font-weight:bold;margin:8px 0}
+.coin-area{display:flex;justify-content:center;align-items:center;padding:24px 0}
+.coin{width:190px;height:190px;border-radius:50%;border:7px solid #9d7822;background:radial-gradient(circle at 35% 30%,#ffe78a,#d39a20 55%,#79500b);box-shadow:0 0 35px #b8862555,inset 0 0 15px #fff7;display:flex;align-items:center;justify-content:center;color:#392605;font-size:55px;font-weight:900;user-select:none;cursor:pointer;touch-action:manipulation}
+.coin:active{transform:scale(.95)}
+.energy-box{margin:0 20px 20px}
+.energy-info{display:flex;justify-content:space-between;font-size:13px;color:#ccc;margin-bottom:8px}
+.energy-bg{height:10px;background:#292929;border-radius:20px;overflow:hidden}
+.energy-fill{height:100%;width:100%;background:linear-gradient(90deg,#b88620,#ffe17b);transition:width .2s}
+button{background:linear-gradient(135deg,#f3d16b,#b88620);color:#171006;border:0;padding:12px 16px;border-radius:10px;font-weight:bold;font-size:14px;cursor:pointer}
 button:disabled{opacity:.5}
-.section-title{font-size:18px;margin-bottom:12px;color:#ffda70}
-.item{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid #40351d;text-align:left;font-size:14px}
-.item:last-child{border-bottom:0}
-.item button{min-width:100px}
-.small{font-size:12px;color:#b8a77d;margin-top:5px}
-.footer{color:#756b54;font-size:11px;padding:15px 0}
-input{max-width:100%;padding:11px;border-radius:8px;background:#211b10;color:#ffe18a;border:1px solid #73551b}
-.avatar{width:65px;height:65px;border-radius:50%;object-fit:cover;border:2px solid #d9a638;margin:8px}
-.section{scroll-margin-top:20px}
+.secondary{background:#26221a;color:#f3d16b;border:1px solid #66501d}
+.content{padding:15px;padding-bottom:100px}
+.page{display:none}
+.page.active{display:block}
+.card{background:#151515;border:1px solid #302817;border-radius:14px;padding:16px;margin-bottom:13px}
+.card h3{color:#f0c34c;margin-bottom:10px}
+.card p{color:#aaa;font-size:13px;line-height:1.5}
+.action{width:100%;margin-top:12px}
+input{width:100%;padding:13px;margin-top:9px;border-radius:9px;border:1px solid #55451f;background:#0c0c0c;color:white;font-size:15px}
+.task{padding:14px 0;border-bottom:1px solid #292929}
+.task:last-child{border:0}
+.task-name{font-weight:bold;margin-bottom:6px}
+.task-reward{font-size:12px;color:#e8bd45}
+nav{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #44371c;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{background:transparent;color:#999;padding:9px 2px;font-size:11px}
+nav button.active{color:#f3c94e}
+nav span{display:block;font-size:19px;margin-bottom:4px}
+#notice{text-align:center;color:#f0c34c;font-size:13px;min-height:20px;margin:8px}
+.profile-line{padding:10px 0;border-bottom:1px solid #292929;color:#ccc;font-size:14px}
 </style>
 </head>
 
 <body>
-<div class="app">
-<h1>5G COIN</h1>
-<div class="subtitle">PREMIUM COIN GAME</div>
+<header>
+ <div class="logo">5G COIN</div>
+ <div class="subtitle">PREMIUM COIN GAME</div>
+</header>
 
-<div class="panel">
-    <div id="player">PLAYER</div>
-    <img id="avatar" class="avatar" style="display:none">
-    <div class="balance" id="balance">0 COIN</div>
-    <div id="vip">🥉 BRONZE VIP</div>
-
-    <div class="stats">
-        <div class="stat">⚡ ENERGIYA<div id="energy">100 / 100</div></div>
-        <div class="stat">👆 BOSISHLAR<div id="taps">0</div></div>
-    </div>
-
-    <div class="energy-bar">
-        <div class="energy-fill" id="energyFill"></div>
-    </div>
-    <div class="small">Energiya 12 soatda to‘liq tiklanadi</div>
+<div class="balance-box">
+ <div class="small">SIZNING BALANSINGIZ</div>
+ <div class="balance" id="balance">0 COIN</div>
+ <div class="small">5G COIN</div>
 </div>
 
-<div class="coin-area">
-    <button class="coin" id="coin">5G<br>COIN</button>
+<div class="content">
+
+<section class="page active" id="home">
+ <div class="energy-box">
+  <div class="energy-info">
+   <span>ENERGIYA</span>
+   <span id="energyText">0 / 0</span>
+  </div>
+  <div class="energy-bg"><div class="energy-fill" id="energyFill"></div></div>
+ </div>
+
+ <div class="coin-area">
+  <div class="coin" id="coin">5G</div>
+ </div>
+ <div id="notice"></div>
+
+ <div class="card">
+  <h3>⚡ Energiya</h3>
+  <p>Energiya darajasini oshirish imkoniyati.</p>
+  <button class="action" onclick="upgradeEnergy()">Energiya oshirish</button>
+ </div>
+</section>
+
+<section class="page" id="tasksPage">
+ <div class="card">
+  <h3>🎁 Kunlik bonus</h3>
+  <p>Har kuni bir marta 50 COIN bonus oling.</p>
+  <button class="action" onclick="claimBonus()">50 COIN olish</button>
+ </div>
+
+ <div class="card">
+  <h3>📋 Topshiriqlar</h3>
+  <div id="tasksList"><p>Topshiriqlar yuklanmoqda...</p></div>
+ </div>
+
+ <div class="card">
+  <h3>🛒 COIN buyurtma</h3>
+  <p>Kerakli miqdorni tanlang. Buyurtma admin tekshiruvidan o'tadi.</p>
+  <select id="shopAmount">
+   <option value="100">100 COIN</option>
+   <option value="500">500 COIN</option>
+   <option value="1000">1000 COIN</option>
+   <option value="5000">5000 COIN</option>
+  </select>
+  <button class="action" onclick="shopOrder()">Buyurtma berish</button>
+ </div>
+</section>
+
+<section class="page" id="auctionPage">
+ <div class="card">
+  <h3>🏆 Auksion</h3>
+  <p>Auksion bo‘limi tayyorlanmoqda. Bu bo‘lim backend tizimi qo‘shilgach ishga tushadi.</p>
+ </div>
+</section>
+
+<section class="page" id="profilePage">
+ <div class="card">
+  <h3>👤 Profil</h3>
+  <div class="profile-line">Ism: <b id="profileName">Yuklanmoqda...</b></div>
+  <div class="profile-line">Username: <b id="profileUsername">-</b></div>
+  <div class="profile-line">Balans: <b id="profileBalance">0 COIN</b></div>
+ </div>
+
+ <div class="card">
+  <h3>👥 Do‘stlarni taklif qilish</h3>
+  <p>Taklif havolangizni do‘stlaringizga yuboring.</p>
+  <button class="action" onclick="inviteFriend()">Havolani ulashish</button>
+ </div>
+
+ <div class="card">
+  <h3>💸 COIN yuborish</h3>
+  <p>Qabul qiluvchining Telegram username va miqdorini kiriting.</p>
+  <input id="transferUsername" placeholder="Username (masalan: user123)">
+  <input id="transferAmount" type="number" min="1" placeholder="COIN miqdori">
+  <button class="action" onclick="transferCoin()">Yuborish</button>
+ </div>
+
+ <div class="card">
+  <h3>❓ Yordam</h3>
+  <p>Muammo bo‘lsa, loyiha administratoriga murojaat qiling.</p>
+ </div>
+</section>
+
 </div>
 
-<div class="status" id="status">Serverga ulanish kutilmoqda...</div>
-
-<div class="menu">
-    <button class="menu-btn" onclick="openSection('bonus')">🎁 BONUS</button>
-    <button class="menu-btn" onclick="openSection('shop')">🛒 DO‘KON</button>
-    <button class="menu-btn" onclick="openSection('tasks')">📋 TOPSHIRIQ</button>
-    <button class="menu-btn" onclick="openSection('profile')">👤 PROFIL</button>
-    <button class="menu-btn" onclick="openSection('transfer')">💸 YUBORISH</button>
-    <button class="menu-btn" onclick="showHelp()">❔ YORDAM</button>
-</div>
-
-<div class="panel section" id="bonus">
-    <div class="section-title">🎁 KUNLIK BONUS</div>
-    <div>Har 24 soatda 50 COIN</div>
-    <button class="menu-btn" style="width:100%;margin-top:12px" onclick="claimBonus()">50 COIN OLISH</button>
-</div>
-
-<div class="panel section" id="shop">
-    <div class="section-title">🛒 5G COIN DO‘KONI</div>
-    <div class="item">
-        <div>🔋 Energiya hajmini +10 oshirish
-            <div class="small">Narx: keyingi darajaga qarab oshadi</div>
-        </div>
-        <button class="menu-btn" onclick="upgradeEnergy()">OSHIRISH</button>
-    </div>
-    <div class="section-title" style="margin-top:18px">COIN PAKETLARI</div>
-    <div id="packages"></div>
-    <div class="small">Buyurtmalar admin tasdig‘ini kutadi.</div>
-</div>
-
-<div class="panel section" id="tasks">
-    <div class="section-title">📋 TOPSHIRIQLAR</div>
-    <div id="taskList">Yuklanmoqda...</div>
-</div>
-
-<div class="panel section" id="profile">
-    <div class="section-title">👤 PROFIL</div>
-    <div id="profileInfo">Telegram profilingiz yuklanadi.</div>
-</div>
-
-<div class="panel section" id="transfer">
-    <div class="section-title">💸 COIN YUBORISH</div>
-    <input id="receiver" placeholder="Qabul qiluvchi username">
-    <br><br>
-    <input id="transferAmount" type="number" min="1" placeholder="COIN miqdori">
-    <br><br>
-    <button class="menu-btn" style="width:100%" onclick="sendCoins()">YUBORISH</button>
-    <div class="small">Komissiya: 0 COIN</div>
-</div>
-
-<div class="footer">5G COIN • Virtual o‘yin tangalari</div>
-</div>
+<nav>
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>Bosh sahifa</button>
+ <button onclick="showPage('tasksPage',this)"><span>☑</span>Topshiriqlar</button>
+ <button onclick="showPage('auctionPage',this)"><span>🏆</span>Auksion</button>
+ <button onclick="showPage('profilePage',this)"><span>♙</span>Profil</button>
+</nav>
 
 <script>
+const API_URL = "https://fivegcoin-backend.onrender.com";
 const tg = window.Telegram?.WebApp;
 
 if (tg) {
-    tg.ready();
-    tg.expand();
-    tg.setHeaderColor("#080808");
-    tg.setBackgroundColor("#080808");
+ tg.ready();
+ tg.expand();
 }
 
-const API_URL = "https://fivegcoin-backend.onrender.com";
+const initData = tg?.initData || "";
 
 let data = {
-    balance: 0,
-    energy: 100,
-    maxEnergy: 100,
-    taps: 0,
-    name: "PLAYER",
-    username: "",
-    photo: "",
-    upgradeLevel: 0
+ balance: 0,
+ energy: 0,
+ max_energy: 0,
+ first_name: "",
+ username: "",
+ photo_url: ""
 };
-
-let busy = false;
-
-async function apiPost(path, body = {}) {
-    if (!tg?.initData) {
-        throw new Error("Ilovani Telegram ichidan oching!");
-    }
-
-    const response = await fetch(API_URL + path, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            "X-Telegram-Init-Data": tg.initData
-        },
-        body: JSON.stringify(body)
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-        throw new Error(result.error || "Server xatosi");
-    }
-
-    return result;
-}
-
-function message(text) {
-    document.getElementById("status").textContent = text;
-}
-
-function vipName() {
-    if (data.balance >= 10000) return "💎 DIAMOND VIP";
-    if (data.balance >= 5000) return "🥇 GOLD VIP";
-    if (data.balance >= 1000) return "🥈 SILVER VIP";
-    return "🥉 BRONZE VIP";
-}
-
-function update() {
-    document.getElementById("player").textContent =
-        "PLAYER: " + data.name;
-
-    document.getElementById("balance").textContent =
-        Number(data.balance).toLocaleString("en-US") + " COIN";
-
-    document.getElementById("vip").textContent = vipName();
-
-    document.getElementById("energy").textContent =
-        data.energy + " / " + data.maxEnergy;
-
-    document.getElementById("taps").textContent = data.taps;
-
-    document.getElementById("energyFill").style.width =
-        Math.max(0, Math.min(100, data.energy / data.maxEnergy * 100)) + "%";
-
-    document.getElementById("profileInfo").innerHTML =
-        "Ism: " + escapeHtml(data.name) +
-        "<br>Username: @" + escapeHtml(data.username || "yo‘q") +
-        "<br>Balans: " + data.balance + " COIN" +
-        "<br>Energiya: " + data.energy + " / " + data.maxEnergy +
-        "<br>Daraja: " + data.upgradeLevel;
-}
-
-function escapeHtml(value) {
-    return String(value).replace(/[&<>"']/g, c => ({
-        "&":"&amp;", "<":"&lt;", ">":"&gt;",
-        '"':"&quot;", "'":"&#39;"
-    }[c]));
-}
-
-async function refreshBalance() {
-    const user = await apiPost("/balance");
-    applyUser(user);
-}
-
-function applyUser(user) {
-    data.balance = Number(user.balance || 0);
-    data.energy = Number(user.energy || 0);
-    data.maxEnergy = Number(user.max_energy || 100);
-    data.name = user.first_name || data.name;
-    data.username = user.username || "";
-    data.photo = user.photo_url || "";
-    data.upgradeLevel = Number(user.upgrade_level || 0);
-
-    if (data.photo) {
-        const avatar = document.getElementById("avatar");
-        avatar.src = data.photo;
-        avatar.style.display = "inline-block";
-    }
-
-    update();
-}
-
-async function loginServer() {
-    try {
-        const user = await apiPost("/auth");
-        applyUser(user);
-        await loadTasks();
-        message("5G COIN serveriga ulandi!");
-    } catch (error) {
-        message(error.message);
-    }
-}
-
 
 let pendingTaps = 0;
 let sendingBatch = false;
+let batchTimer = null;
 
-async function tapCoin() {
-    if (data.energy <= 0) {
-        message("Energiya tugadi!");
-        return;
-    }
+function message(text) {
+ const el = document.getElementById("notice");
+ el.textContent = text;
+}
 
-    if (data.energy <= pendingTaps) return;
+async function apiPost(path, body = {}) {
+ const response = await fetch(API_URL + path, {
+  method: "POST",
+  headers: {
+   "Content-Type": "application/json",
+   "X-Telegram-Init-Data": initData
+  },
+  body: JSON.stringify(body)
+ });
 
-    pendingTaps++;
-    data.energy--;
-    data.taps++;
-    update();
+ const result = await response.json().catch(() => ({}));
 
-    if (tg?.HapticFeedback) {
-        tg.HapticFeedback.impactOccurred("light");
-    }
+ if (!response.ok || result.success === false) {
+  throw new Error(result.error || result.message || "Server xatosi: " + response.status);
+ }
 
-    sendTapBatch();
+ return result;
+}
+
+function update() {
+ document.getElementById("balance").textContent =
+  Number(data.balance || 0).toLocaleString("en-US") + " COIN";
+
+ document.getElementById("energyText").textContent =
+  Number(data.energy || 0) + " / " + Number(data.max_energy || 0);
+
+ const percent = data.max_energy > 0
+  ? Math.max(0, Math.min(100, data.energy / data.max_energy * 100))
+  : 0;
+
+ document.getElementById("energyFill").style.width = percent + "%";
+
+ document.getElementById("profileName").textContent =
+  data.first_name || "Telegram foydalanuvchisi";
+
+ document.getElementById("profileUsername").textContent =
+  data.username ? "@" + data.username.replace("@", "") : "-";
+
+ document.getElementById("profileBalance").textContent =
+  Number(data.balance || 0).toLocaleString("en-US") + " COIN";
+}
+
+async function loadUser() {
+ if (!initData) {
+  message("Mini Appni Telegram ichidan oching.");
+  return;
+ }
+
+ try {
+  const result = await apiPost("/auth");
+  Object.assign(data, result);
+  update();
+  await refreshBalance();
+  await loadTasks();
+ } catch (error) {
+  message("Kirish xatosi: " + error.message);
+ }
+}
+
+async function refreshBalance() {
+ const result = await apiPost("/balance");
+ Object.assign(data, result);
+ update();
+}
+
+function tapCoin() {
+ if (!initData) {
+  message("Telegram ichidan kiring.");
+  return;
+ }
+
+ if (data.energy <= 0) {
+  message("Energiya tugadi. Keyinroq urinib ko‘ring.");
+  return;
+ }
+
+ pendingTaps++;
+ data.energy--;
+ update();
+
+ if (tg?.HapticFeedback) {
+  tg.HapticFeedback.impactOccurred("light");
+ }
+
+ clearTimeout(batchTimer);
+ batchTimer = setTimeout(sendTapBatch, 120);
 }
 
 async function sendTapBatch() {
-    if (sendingBatch || pendingTaps <= 0) return;
+ if (sendingBatch || pendingTaps <= 0) return;
 
-    sendingBatch = true;
+ sendingBatch = true;
 
-    const count = Math.min(pendingTaps, 10);
-    pendingTaps -= count;
+ const count = Math.min(pendingTaps, 10);
+ pendingTaps -= count;
 
-    const batchId = crypto.randomUUID();
+ const batchId = Date.now().toString() + "-" +
+  Math.random().toString(36).slice(2);
 
-    try {
-        const result = await apiPost("/earn", {
-            batch_id: batchId,
-            count: count
-        });
+ try {
+  const result = await apiPost("/earn", {
+   batch_id: batchId,
+   count: count
+  });
 
-        data.balance = Number(result.balance);
-        data.energy += count - Number(result.accepted_count);
-        update();
+  if (result.balance !== undefined) {
+   data.balance = Number(result.balance);
+  }
 
-        message("+" + result.earned + " COIN!");
-    } catch (error) {
-        data.energy += count;
-        data.taps -= count;
-        update();
-        message(error.message);
-    } finally {
-        sendingBatch = false;
+  if (result.energy !== undefined) {
+   data.energy = Number(result.energy);
+  } else if (result.accepted_count !== undefined) {
+   data.energy += count - Number(result.accepted_count);
+  }
 
-        if (pendingTaps > 0) {
-            sendTapBatch();
-        } else {
-          
+  update();
 
+  if (result.earned !== undefined) {
+   message("+" + result.earned + " COIN");
+  }
+ } catch (error) {
+  data.energy += count;
+  update();
+  message("Bosish saqlanmadi: " + error.message);
+ } finally {
+  sendingBatch = false;
 
-    try {
-        const result = await apiPost("/earn");
-        data.taps++;
-        await refreshBalance();
-        message("+" + result.earned + " COIN!");
+  if (pendingTaps > 0) {
+   sendTapBatch();
+  } else {
+   refreshBalance().catch(() => {});
+  }
+ }
+}
 
-        if (tg?.HapticFeedback) {
-            tg.HapticFeedback.impactOccurred("light");
-        }
-    } catch (error) {
-        message(error.message);
-    } finally {
-        busy = false;
-    }
+async function claimBonus() {
+ try {
+  const result = await apiPost("/daily-bonus");
+  if (result.balance !== undefined) data.balance = Number(result.balance);
+  update();
+  message("Bonus olindi: " + result.bonus + " COIN");
+ } catch (error) {
+  message(error.message);
+ }
+}
+
+async function upgradeEnergy() {
+ try {
+  const result = await apiPost("/energy/upgrade");
+  if (result.user) Object.assign(data, result.user);
+  else Object.assign(data, result);
+  update();
+  message("Energiya yangilandi.");
+ } catch (error) {
+  message(error.message);
+ }
+}
+
+async function loadTasks() {
+ try {
+  const tasks = await apiPost("/tasks");
+  const list = document.getElementById("tasksList");
+  list.innerHTML = "";
+
+  if (!Array.isArray(tasks) || tasks.length === 0) {
+   list.innerHTML = "<p>Hozircha topshiriqlar yo‘q.</p>";
+   return;
+  }
+
+  tasks.forEach(task => {
+   const item = document.createElement("div");
+   item.className = "task";
+
+   const name = document.createElement("div");
+   name.className = "task-name";
+   name.textContent = task.name || "Topshiriq";
+
+   const reward = document.createElement("div");
+   reward.className = "task-reward";
+   reward.textContent = "+" + (task.reward || 0) + " COIN";
+
+   const link = document.createElement("button");
+   link.className = "secondary";
+   link.textContent = "Topshiriqni ochish";
+   link.onclick = () => {
+    if (task.url) window.open(task.url, "_blank");
+   };
+
+   const submit = document.createElement("button");
+   submit.textContent = "Tekshiruvga yuborish";
+   submit.style.marginLeft = "7px";
+   submit.onclick = () => submitTask(task.id);
+
+   item.append(name, reward, link, submit);
+   list.appendChild(item);
+  });
+ } catch (error) {
+  document.getElementById("tasksList").textContent =
+   "Topshiriqlarni yuklab bo‘lmadi: " + error.message;
+ }
+}
+
+async function submitTask(taskId) {
+ try {
+  await apiPost("/tasks/submit", {task: taskId});
+  message("Topshiriq tekshiruvga yuborildi.");
+ } catch (error) {
+  message(error.message);
+ }
+}
+
+async function transferCoin() {
+ const username = document.getElementById("transferUsername").value.trim();
+ const amount = Number(document.getElementById("transferAmount").value);
+
+ if (!username || !Number.isInteger(amount) || amount <= 0) {
+  message("Username va to‘g‘ri miqdorni kiriting.");
+  return;
+ }
+
+ try {
+  await apiPost("/transfer", {username, amount});
+  await refreshBalance();
+  message("COIN yuborildi.");
+ } catch (error) {
+  message(error.message);
+ }
+}
+
+async function shopOrder() {
+ const amount = Number(document.getElementById("shopAmount").value);
+
+ try {
+  const result = await apiPost("/shop/order", {amount});
+  message("Buyurtma qabul qilindi. ID: " + result.order_id);
+ } catch (error) {
+  message(error.message);
+ }
+}
+
+function inviteFriend() {
+ const user = tg?.initDataUnsafe?.user;
+ const botUsername = "YOUR_BOT_USERNAME";
+
+ if (!user) {
+  message("Telegram profilingiz topilmadi.");
+  return;
+ }
+
+ const link = "https://t.me/" + botUsername + "?start=" + user.id;
+
+ if (tg?.openTelegramLink) {
+  tg.openTelegramLink("https://t.me/share/url?url=" + encodeURIComponent(link));
+ } else if (navigator.clipboard) {
+  navigator.clipboard.writeText(link);
+  message("Taklif havolasi nusxalandi.");
+ } else {
+  message(link);
+ }
+}
+
+function showPage(pageId, button) {
+ document.querySelectorAll(".page").forEach(page => {
+  page.classList.remove("active");
+ });
+
+ document.getElementById(pageId).classList.add("active");
+
+ document.querySelectorAll("nav button").forEach(btn => {
+  btn.classList.remove("active");
+ });
+
+ button.classList.add("active");
 }
 
 document.getElementById("coin").addEventListener("click", tapCoin);
 
-async function claimBonus() {
-    try {
-        const result = await apiPost("/daily-bonus");
-        await refreshBalance();
-        message("+" + result.bonus + " COIN bonus olindi!");
-    } catch (error) {
-        message(error.message);
-    }
-}
-
-async function upgradeEnergy() {
-    try {
-        const result = await apiPost("/energy/upgrade");
-        await refreshBalance();
-        message("Energiya oshirildi! Narxi: " + result.cost + " COIN");
-    } catch (error) {
-        message(error.message);
-    }
-}
-
-async function sendCoins() {
-    const username = document.getElementById("receiver").value
-        .trim().replace(/^@/, "");
-    const amount = Number(document.getElementById("transferAmount").value);
-
-    if (!username || !Number.isInteger(amount) || amount <= 0) {
-        message("Username va to‘g‘ri COIN miqdorini kiriting!");
-        return;
-    }
-
-    try {
-        await apiPost("/transfer", {username, amount});
-        await refreshBalance();
-        message(amount + " COIN yuborildi. Komissiya: 0.");
-        document.getElementById("transferAmount").value = "";
-    } catch (error) {
-        message(error.message);
-    }
-}
-
-async function loadTasks() {
-    try {
-        const tasks = await apiPost("/tasks");
-        const box = document.getElementById("taskList");
-        box.innerHTML = "";
-
-        tasks.forEach(task => {
-            const row = document.createElement("div");
-            row.className = "item";
-
-            const name = document.createElement("span");
-            name.textContent = task.name;
-
-            const button = document.createElement("button");
-            button.className = "menu-btn";
-            button.textContent = "BAJARISH";
-
-            button.onclick = async () => {
-                try {
-                    if (tg?.openLink) tg.openLink(task.url);
-                    else window.open(task.url, "_blank");
-
-                    await apiPost("/tasks/submit", {task: task.id});
-                    message("Topshiriq admin tekshiruviga yuborildi.");
-                } catch (error) {
-                    message(error.message);
-                }
-            };
-
-            row.append(name, button);
-            box.appendChild(row);
-        });
-    } catch (error) {
-        message(error.message);
-    }
-}
-
-function loadPackages() {
-    const box = document.getElementById("packages");
-
-    [100, 500, 1000, 5000].forEach(amount => {
-        const row = document.createElement("div");
-        row.className = "item";
-
-        const name = document.createElement("span");
-        name.textContent = amount + " COIN paketi";
-
-        const button = document.createElement("button");
-        button.className = "menu-btn";
-        button.textContent = "BUYURTMA";
-
-        button.onclick = async () => {
-            try {
-                await apiPost("/shop/order", {amount});
-                message(amount + " COIN buyurtmasi yuborildi.");
-            } catch (error) {
-                message(error.message);
-            }
-        };
-
-        row.append(name, button);
-        box.appendChild(row);
-    });
-}
-
-function openSection(id) {
-    document.getElementById(id).scrollIntoView({
-        behavior: "smooth",
-        block: "center"
-    });
-}
-
-function showHelp() {
-    const help = "5G COIN: Tangani bosing, kunlik bonus oling, topshiriqlarni bajaring va boshqa foydalanuvchilarga COIN yuboring.";
-    if (tg?.showAlert) tg.showAlert(help);
-    else alert(help);
-}
-
-loadPackages();
-loginServer();
+loadUser();
 </script>
 </body>
 </html>
