@@ -242,9 +242,67 @@ async function loginServer() {
     }
 }
 
+
+let pendingTaps = 0;
+let sendingBatch = false;
+
 async function tapCoin() {
-    if (busy) return;
-    busy = true;
+    if (data.energy <= 0) {
+        message("Energiya tugadi!");
+        return;
+    }
+
+    if (data.energy <= pendingTaps) return;
+
+    pendingTaps++;
+    data.energy--;
+    data.taps++;
+    update();
+
+    if (tg?.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred("light");
+    }
+
+    sendTapBatch();
+}
+
+async function sendTapBatch() {
+    if (sendingBatch || pendingTaps <= 0) return;
+
+    sendingBatch = true;
+
+    const count = Math.min(pendingTaps, 10);
+    pendingTaps -= count;
+
+    const batchId = crypto.randomUUID();
+
+    try {
+        const result = await apiPost("/earn", {
+            batch_id: batchId,
+            count: count
+        });
+
+        data.balance = Number(result.balance);
+        data.energy += count - Number(result.accepted_count);
+        update();
+
+        message("+" + result.earned + " COIN!");
+    } catch (error) {
+        data.energy += count;
+        data.taps -= count;
+        update();
+        message(error.message);
+    } finally {
+        sendingBatch = false;
+
+        if (pendingTaps > 0) {
+            sendTapBatch();
+        } else {
+            refreshBalance().catch(() => {});
+        }
+    }
+}
+
 
     try {
         const result = await apiPost("/earn");
