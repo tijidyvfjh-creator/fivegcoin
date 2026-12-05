@@ -298,10 +298,7 @@ async function sendTapBatch() {
         if (pendingTaps > 0) {
             sendTapBatch();
         } else {
-            refreshBalance().catch(() => {});
-        }
-    }
-}
+          
 
 
     try {
