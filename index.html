@@ -7,10 +7,11 @@
 <meta name="theme-color" content="#080808">
 <title>5G COIN</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
 <style>
-:root{--gold:#f5c542;--bg:#080808;--panel:#151515;--line:#303030;--muted:#999}
+:root{--gold:#f5c542;--bg:#080808;--panel:#151515;--line:#303030;--muted:#999;--green:#3dbb75;--red:#e45b5b}
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#211b0b,#080808 55%);color:#fff;font-family:Arial,sans-serif;padding-bottom:85px}
+body{margin:0;background:radial-gradient(ellipse at top,#211b0b,#080808 55%);color:#fff;font-family:Arial,sans-serif;padding-bottom:90px}
 button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 header{max-width:760px;margin:auto;padding:18px;display:flex;justify-content:space-between;align-items:center}
@@ -24,11 +25,11 @@ main{max-width:760px;margin:auto;padding:8px 14px}
 .muted{color:var(--muted);font-size:12px}
 .amount{font-size:36px;font-weight:900;color:var(--gold);margin:10px}
 .coin-wrap{display:flex;justify-content:center;margin:20px}
-.coin{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff0a6,#e8b72c 35%,#9b6810 75%,#f4d46a);border:7px solid #755311;box-shadow:0 0 0 5px #382a0d,0 12px 35px #d79c2450;color:#4a3100;font-size:40px;font-weight:1000;touch-action:manipulation}
+.coin{width:160px;height:160px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff0a6,#e8b72c 35%,#9b6810 75%,#f4d46a);border:7px solid #755311;box-shadow:0 0 0 5px #382a0d,0 12px 35px #d79c2450;color:#4a3100;font-size:40px;font-weight:1000;touch-action:manipulation;user-select:none}
 .coin:active{transform:scale(.94)}
 .energy-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:8px}
 .bar{height:10px;border-radius:20px;background:#292929;overflow:hidden}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#d99b18,#ffe27a);width:100%}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#d99b18,#ffe27a);width:100%;transition:width .2s}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#101010;border:1px solid var(--line);border-radius:14px;padding:13px}
 .stat b{display:block;color:var(--gold);font-size:18px;margin:7px 0}
@@ -36,19 +37,19 @@ main{max-width:760px;margin:auto;padding:8px 14px}
 .btn.secondary{background:#252525;color:#eee;border:1px solid #444}
 .btn.danger{background:#512020;color:#fff}
 .btn.small{width:auto;padding:8px 11px;font-size:12px;margin:3px}
-.btn:disabled{opacity:.4}
+.btn:disabled{opacity:.4;cursor:not-allowed}
 h2{font-size:20px;margin:12px 2px}
 h3{font-size:15px;margin:0 0 8px}
 .section-note{color:var(--muted);font-size:12px;margin:0 2px 12px}
 input,textarea,select{width:100%;background:#0b0b0b;border:1px solid #383838;color:white;border-radius:10px;padding:12px;margin:5px 0;outline:none}
-textarea{min-height:65px}
+textarea{min-height:65px;resize:vertical}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .between{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .reward{color:var(--gold);font-weight:bold}
 .tag{font-size:10px;padding:5px 8px;border-radius:20px;background:#292313;color:#ffdf75}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0d0d0df2;border-top:1px solid #292929;z-index:10;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
 .navinner{max-width:760px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr)}
-.navbtn{background:none;color:#888;font-size:10px;padding:7px 2px;border-radius:10px}
+.navbtn{background:none;color:#888;font-size:10px;padding:7px 2px;border:0;border-radius:10px}
 .navbtn span{display:block;font-size:19px;margin-bottom:4px}
 .navbtn.active{color:var(--gold);background:#28200c}
 .navbtn.hidden{display:none}
@@ -61,9 +62,11 @@ nav{position:fixed;bottom:0;left:0;right:0;background:#0d0d0df2;border-top:1px s
 .admin-tabs button{white-space:nowrap;background:#222;color:#ddd;border:1px solid #444;padding:8px 11px;border-radius:9px;font-size:11px}
 .admin-tabs button.active{background:#5a4510;color:#ffe18a}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ccc;font-size:11px}
+.hidden{display:none!important}
 @media(min-width:600px){main{padding:12px 20px}}
 </style>
 </head>
+
 <body>
 <header>
  <div class="brand">5G COIN<small>PREMIUM COIN GAME</small></div>
@@ -71,355 +74,1355 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#ccc;font-size:11px}
 </header>
 
 <main>
+
 <section id="home" class="page active">
  <div class="card balance">
   <div class="muted">SIZNING BALANSINGIZ</div>
   <div class="amount" id="balance">0 COIN</div>
   <div class="muted" id="welcome">Xush kelibsiz!</div>
   <div class="coin-wrap"><button class="coin" id="coinBtn">5G</button></div>
-  <div class="energy-head"><span>⚡ Energiya</span><b id="energyText">100 / 100</b></div>
+  <div class="energy-head">
+   <span>⚡ Energiya</span>
+   <b id="energyText">100 / 100</b>
+  </div>
   <div class="bar"><i id="energyBar"></i></div>
-  <div class="muted" id="regenText" style="margin-top:8px">Energiya 12 soat ichida tiklanadi</div>
+  <div class="muted" id="regenText" style="margin-top:8px">Energiya vaqt o‘tishi bilan tiklanadi</div>
+  <div class="muted" id="pendingText" style="margin-top:5px"></div>
  </div>
+
  <div class="grid2">
-  <div class="stat"><span class="muted">Kunlik bonus</span><b>+50 COIN</b><button class="btn" id="dailyBtn">Bonus olish</button></div>
-  <div class="stat"><span class="muted">Energiya limiti</span><b id="maxEnergy">100</b><button class="btn secondary" id="upgradeBtn">+100 oshirish</button></div>
+  <div class="stat">
+   <span class="muted">Kunlik bonus</span>
+   <b>+50 COIN</b>
+   <button class="btn" id="dailyBtn">Bonus olish</button>
+  </div>
+  <div class="stat">
+   <span class="muted">Energiya limiti</span>
+   <b id="maxEnergy">100</b>
+   <button class="btn secondary" id="upgradeBtn">+100 oshirish</button>
+  </div>
  </div>
- <div class="card"><h3>5G COIN</h3><p class="muted">Har bosishda 1 COIN yig‘iladi va 1 energiya sarflanadi.</p></div>
+ <div class="card">
+  <h3>5G COIN</h3>
+  <p class="muted">Har bosishda 1 COIN yig‘iladi va 1 energiya sarflanadi. Energiya server tomonidan hisoblanadi.</p>
+ </div>
 </section>
 
 <section id="tasks" class="page">
- <h2>Topshiriqlar</h2><p class="section-note">Topshiriqni bajaring va tekshiruvga yuboring.</p>
+ <h2>Topshiriqlar</h2>
+ <p class="section-note">Topshiriqni bajaring va tekshiruvga yuboring.</p>
  <div id="taskList" class="loader">Yuklanmoqda...</div>
 </section>
 
 <section id="auctions" class="page">
- <h2>Auksion</h2><p class="section-note">Taklif bering. Auksion tugaganda g‘olib aniqlanadi.</p>
+ <h2>Auksion</h2>
+ <p class="section-note">Taklif bering. Auksion tugaganda g‘olib aniqlanadi.</p>
  <div id="auctionList" class="loader">Yuklanmoqda...</div>
+ <h2>Yutgan auksionlarim</h2>
+ <div id="wonList" class="loader">Yuklanmoqda...</div>
 </section>
 
 <section id="profile" class="page">
  <h2>Profil</h2>
- <div class="card"><div class="profile-head">
-  <img id="avatar" class="avatar" alt="Profil rasmi">
-  <div><b id="profileName">Foydalanuvchi</b><div class="muted" id="profileUsername"></div><div class="muted" id="profileId"></div></div>
- </div></div>
- <div class="card"><h3>Referal havola</h3><input id="refLink" readonly><button class="btn secondary" id="copyRef">Havolani nusxalash</button></div>
- <div class="card"><h3>COIN yuborish</h3><input id="transferId" placeholder="Qabul qiluvchi Telegram ID"><input id="transferAmount" type="number" min="1" placeholder="COIN miqdori"><button class="btn" id="transferBtn">Yuborish</button></div>
- <div class="card"><h3>Do‘kon (demo)</h3><p class="muted">Hozircha faqat demo buyurtma.</p><input id="shopAmount" type="number" min="1" placeholder="COIN miqdori"><button class="btn secondary" id="shopBtn">Buyurtma yaratish</button></div>
+ <div class="card">
+  <div class="profile-head">
+   <img id="avatar" class="avatar" alt="Profil rasmi">
+   <div>
+    <b id="profileName">Foydalanuvchi</b>
+    <div class="muted" id="profileUsername"></div>
+    <div class="muted" id="profileId"></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="card">
+  <h3>Referal havola</h3>
+  <input id="refLink" readonly placeholder="Havola yuklanmoqda...">
+  <button class="btn secondary" id="copyRef">Havolani nusxalash</button>
+ </div>
+
+ <div class="card">
+  <h3>COIN yuborish</h3>
+  <input id="transferId" inputmode="numeric" placeholder="Qabul qiluvchi Telegram ID">
+  <input id="transferAmount" type="number" min="1" step="1" placeholder="COIN miqdori">
+  <button class="btn" id="transferBtn">Yuborish</button>
+ </div>
+
+ <div class="card">
+  <h3>Do‘kon (demo)</h3>
+  <p class="muted">Hozircha faqat demo buyurtma yaratiladi.</p>
+  <input id="shopAmount" type="number" min="1" step="1" placeholder="COIN miqdori">
+  <button class="btn secondary" id="shopBtn">Buyurtma yaratish</button>
+ </div>
 </section>
 
 <section id="admin" class="page">
- <h2>Admin panel</h2><div id="adminRoot"><div class="loader">Tekshirilmoqda...</div></div>
+ <h2>Admin panel</h2>
+ <div id="adminRoot"><div class="loader">Tekshirilmoqda...</div></div>
 </section>
+
 </main>
 
-<nav><div class="navinner">
- <button class="navbtn active" data-page="home"><span>⌂</span>Bosh sahifa</button>
- <button class="navbtn" data-page="tasks"><span>✓</span>Topshiriqlar</button>
- <button class="navbtn" data-page="auctions"><span>♛</span>Auksion</button>
- <button class="navbtn" data-page="profile"><span>♙</span>Profil</button>
- <button class="navbtn hidden" id="adminNav" data-page="admin"><span>⚙</span>Admin</button>
-</div></nav>
+<nav>
+ <div class="navinner">
+  <button class="navbtn active" data-page="home"><span>⌂</span>Bosh sahifa</button>
+  <button class="navbtn" data-page="tasks"><span>✓</span>Topshiriqlar</button>
+  <button class="navbtn" data-page="auctions"><span>♛</span>Auksion</button>
+  <button class="navbtn" data-page="profile"><span>♙</span>Profil</button>
+  <button class="navbtn hidden" id="adminNav" data-page="admin"><span>⚙</span>Admin</button>
+ </div>
+</nav>
+
 <div class="toast" id="toast"></div>
 
 <script>
 "use strict";
+
+/* =========================
+   ASOSIY SOZLAMALAR
+========================= */
+
 const API="https://fivegcoin-backend.onrender.com";
 const tg=window.Telegram?.WebApp;
-tg?.ready();tg?.expand();
+
+tg?.ready();
+tg?.expand();
 
 const $=id=>document.getElementById(id);
+
 let initData=tg?.initData||"";
 let me=tg?.initDataUnsafe?.user||null;
-let balance=0,energy=100,maxEnergy=100;
-let pending=0,sending=false,admin=false;
-let tasksCache=[],auctionsCache=[];
-let activeAdminTab="stats";
 
-function toast(s){
- const t=$("toast");t.textContent=s;t.classList.add("show");
- setTimeout(()=>t.classList.remove("show"),2600);
+let balance=0;
+let serverEnergy=100;
+let maxEnergy=100;
+
+let pending=0;
+let inFlight=0;
+let sending=false;
+
+let admin=false;
+let adminPermissions=[];
+
+let activeAdminTab="stats";
+let tasksCache=[];
+let auctionsCache=[];
+
+let sendTimer=null;
+let toastTimer=null;
+
+/* =========================
+   YORDAMCHI FUNKSIYALAR
+========================= */
+
+function toast(message){
+ const el=$("toast");
+ el.textContent=String(message||"");
+ el.classList.add("show");
+ clearTimeout(toastTimer);
+ toastTimer=setTimeout(()=>el.classList.remove("show"),2800);
 }
-function money(n){return Number(n||0).toLocaleString("en-US")}
-function esc(s){
- return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function money(value){
+ return Number(value||0).toLocaleString("en-US");
 }
+
+function esc(value){
+ return String(value??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;",
+  "<":"&lt;",
+  ">":"&gt;",
+  '"':"&quot;",
+  "'":"&#39;"
+ }[c]));
+}
+
+function validId(value){
+ return String(value??"").replace(/[^0-9]/g,"");
+}
+
+function randomBatchId(){
+ if(window.crypto?.randomUUID){
+  return crypto.randomUUID();
+ }
+ return "b"+Date.now()+"_"+Math.random().toString(36).slice(2);
+}
+
+function showConnection(text){
+ $("connection").textContent=text;
+}
+
+/* =========================
+   API
+========================= */
+
 async function api(path,method="GET",body=null){
- const headers={"Content-Type":"application/json"};
- if(initData)headers["X-Telegram-Init-Data"]=initData;
- const res=await fetch(API+path,{method,headers,body:body?JSON.stringify(body):undefined});
- let data={};try{data=await res.json()}catch{}
- if(!res.ok)throw new Error(data.error||data.message||("Server xatosi: "+res.status));
+ if(!initData){
+  throw new Error("Telegram Mini App ichidan kiring.");
+ }
+
+ const headers={
+  "Content-Type":"application/json",
+  "X-Telegram-Init-Data":initData
+ };
+
+ const options={
+  method,
+  headers
+ };
+
+ if(body!==null){
+  options.body=JSON.stringify(body);
+ }
+
+ const response=await fetch(API+path,options);
+
+ let data={};
+ try{
+  data=await response.json();
+ }catch(e){}
+
+ if(!response.ok){
+  throw new Error(
+   data.error||
+   data.message||
+   "Server xatosi: "+response.status
+  );
+ }
+
  return data;
 }
+
+/* =========================
+   SAHIFALAR
+========================= */
+
 function showPage(name){
- document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===name));
- document.querySelectorAll(".navbtn").forEach(b=>b.classList.toggle("active",b.dataset.page===name));
+ document.querySelectorAll(".page").forEach(page=>{
+  page.classList.toggle("active",page.id===name);
+ });
+
+ document.querySelectorAll(".navbtn").forEach(button=>{
+  button.classList.toggle("active",button.dataset.page===name);
+ });
+
  if(name==="tasks")loadTasks();
- if(name==="auctions")loadAuctions();
+ if(name==="auctions"){
+  loadAuctions();
+  loadWonAuctions();
+ }
  if(name==="admin")adminTab(activeAdminTab);
 }
-document.querySelectorAll(".navbtn").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
 
-function updateUI(d={}){
- if(d.balance!==undefined)balance=Number(d.balance)||0;
- if(d.energy!==undefined)energy=Number(d.energy)||0;
- if(d.max_energy!==undefined)maxEnergy=Number(d.max_energy)||100;
- $("balance").textContent=money(balance)+" COIN";
- $("energyText").textContent=money(energy)+" / "+money(maxEnergy);
- $("energyBar").style.width=Math.max(0,Math.min(100,energy/maxEnergy*100))+"%";
- $("maxEnergy").textContent=money(maxEnergy);
+document.querySelectorAll(".navbtn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  showPage(button.dataset.page);
+ });
+});
+
+/* =========================
+   BALANS VA ENERGIYA
+========================= */
+
+function visibleEnergy(){
+ return Math.max(0,Math.min(maxEnergy,serverEnergy-pending-inFlight));
 }
+
+function updateUI(data={}){
+ if(data.user&&typeof data.user==="object"){
+  data=data.user;
+ }
+
+ if(data.balance!==undefined){
+  balance=Number(data.balance)||0;
+ }
+
+ if(data.energy!==undefined){
+  serverEnergy=Number(data.energy)||0;
+ }
+
+ if(data.max_energy!==undefined){
+  maxEnergy=Number(data.max_energy)||100;
+ }
+
+ const shownEnergy=visibleEnergy();
+
+ $("balance").textContent=money(balance)+" COIN";
+ $("energyText").textContent=money(shownEnergy)+" / "+money(maxEnergy);
+ $("energyBar").style.width=
+  (maxEnergy>0?Math.max(0,Math.min(100,shownEnergy/maxEnergy*100)):0)+"%";
+
+ $("maxEnergy").textContent=money(maxEnergy);
+
+ $("pendingText").textContent=
+  pending+inFlight>0
+   ?"Yuborilayotgan bosishlar: "+money(pending+inFlight)
+   :"";
+
+ $("coinBtn").disabled=shownEnergy<=0;
+}
+
+async function refreshBalance(){
+ if(!initData||sending||pending>0||inFlight>0)return;
+
+ try{
+  const data=await api("/balance");
+  updateUI(data);
+ }catch(error){
+  console.log("Balance:",error.message);
+ }
+}
+
+/* =========================
+   PROFIL
+========================= */
+
 function profileUI(){
  if(!me)return;
+
+ const fullName=[me.first_name,me.last_name].filter(Boolean).join(" ");
+
  $("welcome").textContent="Xush kelibsiz, "+(me.first_name||"!");
- $("profileName").textContent=[me.first_name,me.last_name].filter(Boolean).join(" ")||"Foydalanuvchi";
+ $("profileName").textContent=fullName||"Foydalanuvchi";
  $("profileUsername").textContent=me.username?"@"+me.username:"";
  $("profileId").textContent="ID: "+me.id;
- $("avatar").src=me.photo_url||"https://placehold.co/100x100/222/f5c542?text=5G";
+
+ $("avatar").src=me.photo_url||
+  "https://placehold.co/100x100/222/f5c542?text=5G";
 }
+
+/* =========================
+   KIRISH
+========================= */
+
 async function login(){
  try{
-  if(!initData){$("connection").textContent="TELEGRAM KERAK";toast("Bot ichidan Mini Appni oching.");return}
-  const d=await api("/auth","POST",{});
-  updateUI(d);if(d.user)updateUI(d.user);
-  $("connection").textContent="ULANGAN";
-  await refreshBalance();checkAdmin();
- }catch(e){$("connection").textContent="XATO";toast("Kirish xatosi: "+e.message)}
+  if(!initData){
+   showConnection("TELEGRAM KERAK");
+   $("welcome").textContent="Mini Appni Telegram bot ichidan oching.";
+   toast("Telegram bot ichidan kiring.");
+   return;
+  }
+
+  const data=await api("/auth","POST",{
+   start_param:tg?.initDataUnsafe?.start_param||""
+  });
+
+  updateUI(data);
+  if(data.user)updateUI(data.user);
+
+  showConnection("ULANGAN");
+
+  await refreshBalance();
+  await checkAdmin();
+
+ }catch(error){
+  showConnection("XATO");
+  toast("Kirish xatosi: "+error.message);
+ }
 }
-async function refreshBalance(){
- try{const d=await api("/balance");updateUI(d);if(d.user)updateUI(d.user)}catch(e){console.log(e)}
+
+/* =========================
+   TAP TIZIMI
+========================= */
+
+function scheduleEarn(){
+ if(sendTimer)clearTimeout(sendTimer);
+
+ if(pending>=10){
+  sendEarn();
+  return;
+ }
+
+ sendTimer=setTimeout(()=>{
+  sendEarn();
+ },350);
 }
-profileUI();
 
 async function sendEarn(){
- if(sending||pending<=0)return;
- sending=true;const count=pending;pending=0;
- const batch_id=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();
+ if(sending||pending<=0||!initData)return;
+
+ sending=true;
+
+ const count=Math.min(10,pending);
+ pending-=count;
+ inFlight=count;
+
+ updateUI();
+
+ const batch_id=randomBatchId();
+
  try{
-  const d=await api("/earn","POST",{count,batch_id});
-  updateUI(d);if(d.user)updateUI(d.user);
- }catch(e){toast("Tap xatosi: "+e.message);pending+=count}
- finally{sending=false;if(pending>0)setTimeout(sendEarn,100)}
+  const data=await api("/earn","POST",{
+   count:count,
+   batch_id:batch_id
+  });
+
+  updateUI(data);
+
+  if(data.user)updateUI(data.user);
+
+ }catch(error){
+  /* Xato bo‘lsa, bosishlar yo‘qolmaydi */
+  pending+=count;
+  toast("Tap yuborilmadi: "+error.message);
+
+ }finally{
+  inFlight=0;
+  sending=false;
+
+  updateUI();
+
+  if(pending>0){
+   setTimeout(sendEarn,100);
+  }
+ }
 }
+
 $("coinBtn").addEventListener("click",()=>{
- if(!initData){toast("Telegram bot ichidan kiring.");return}
- if(energy<=0){toast("Energiya tugadi.");return}
- energy--;pending++;updateUI({energy});
- if(pending>=10)sendEarn();else if(!sending)setTimeout(sendEarn,350);
+ if(!initData){
+  toast("Telegram bot ichidan kiring.");
+  return;
+ }
+
+ if(visibleEnergy()<=0){
+  toast("Energiya tugadi.");
+  return;
+ }
+
+ pending++;
+ updateUI();
+ scheduleEarn();
 });
+
+/* =========================
+   KUNLIK BONUS
+========================= */
+
 $("dailyBtn").onclick=async()=>{
- try{const d=await api("/daily-bonus","POST",{});updateUI(d);if(d.user)updateUI(d.user);toast(d.message||"Bonus olindi!")}
- catch(e){toast(e.message)}
+ try{
+  const data=await api("/daily-bonus","POST",{});
+  updateUI(data);
+  if(data.user)updateUI(data.user);
+  toast(data.message||"Kunlik bonus olindi!");
+ }catch(error){
+  toast(error.message);
+ }
 };
+
+/* =========================
+   ENERGIYA YANGILASH
+========================= */
+
 $("upgradeBtn").onclick=async()=>{
- if(!confirm("Energiya limitini oshirmoqchimisiz?"))return;
- try{const d=await api("/energy/upgrade","POST",{});updateUI(d);if(d.user)updateUI(d.user);toast(d.message||"Yangilandi")}
- catch(e){toast(e.message)}
+ if(!confirm("Energiya limitini 100 ga oshirmoqchimisiz?"))return;
+
+ try{
+  const data=await api("/energy/upgrade","POST",{});
+  updateUI(data);
+  if(data.user)updateUI(data.user);
+  toast(data.message||"Energiya yangilandi.");
+ }catch(error){
+  toast(error.message);
+ }
 };
+
+/* =========================
+   TOPSHIRIQLAR
+========================= */
 
 async function loadTasks(){
  $("taskList").innerHTML='<div class="loader">Yuklanmoqda...</div>';
+
  try{
-  const d=await api("/tasks");tasksCache=d.tasks||[];
-  if(!tasksCache.length){$("taskList").innerHTML='<div class="empty">Hozircha topshiriqlar yo‘q.</div>';return}
-  $("taskList").innerHTML=tasksCache.map(t=>{
-   const id=t.id??t.task_id;
-   const url=t.url||t.link||"";
-   return `<div class="task">
-    <div class="between"><b>${esc(t.title||"Topshiriq")}</b><span class="reward">+${money(t.reward??t.coins)} COIN</span></div>
-    <p class="muted">${esc(t.description||"Topshiriqni bajaring.")}</p>
-    ${url?`<button class="btn secondary" onclick="openTask('${esc(url)}')">Topshiriqni ochish</button>`:""}
-    <button class="btn" onclick="submitTask('${esc(id)}')">Tekshiruvga yuborish</button>
-   </div>`;
+  const data=await api("/tasks");
+  tasksCache=data.tasks||[];
+
+  if(!tasksCache.length){
+   $("taskList").innerHTML='<div class="empty">Hozircha topshiriqlar yo‘q.</div>';
+   return;
+  }
+
+  $("taskList").innerHTML=tasksCache.map(task=>{
+   const id=task.id??task.task_id;
+   const url=task.url||task.link||"";
+
+   return `
+    <div class="task">
+     <div class="between">
+      <b>${esc(task.title||"Topshiriq")}</b>
+      <span class="reward">+${money(task.reward??task.coins)} COIN</span>
+     </div>
+     <p class="muted">${esc(task.description||"Topshiriqni bajaring.")}</p>
+     ${url?`
+      <button class="btn secondary" onclick="openTask(${JSON.stringify(String(url))})">
+       Topshiriqni ochish
+      </button>
+     `:""}
+     <button class="btn" onclick="submitTask(${JSON.stringify(String(id))})">
+      Tekshiruvga yuborish
+     </button>
+    </div>
+   `;
   }).join("");
- }catch(e){$("taskList").innerHTML='<div class="empty">Xatolik: '+esc(e.message)+'</div>'}
+
+ }catch(error){
+  $("taskList").innerHTML=
+   '<div class="empty">Xatolik: '+esc(error.message)+'</div>';
+ }
 }
-function openTask(url){window.open(url,"_blank")}
+
+function openTask(url){
+ try{
+  if(tg?.openLink)tg.openLink(url);
+  else window.open(url,"_blank","noopener");
+ }catch(error){
+  toast("Havolani ochib bo‘lmadi.");
+ }
+}
+
 async function submitTask(id){
- try{const d=await api("/tasks/submit","POST",{task_id:id});toast(d.message||"Tekshiruvga yuborildi");loadTasks()}
- catch(e){toast(e.message)}
+ try{
+  const data=await api("/tasks/submit","POST",{
+   task_id:id
+  });
+
+  toast(data.message||"Tekshiruvga yuborildi.");
+  loadTasks();
+
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* =========================
+   AUKSIONLAR
+========================= */
 
 async function loadAuctions(){
  $("auctionList").innerHTML='<div class="loader">Yuklanmoqda...</div>';
+
  try{
-  const d=await api("/auction/list");auctionsCache=d.auctions||[];
-  if(!auctionsCache.length){$("auctionList").innerHTML='<div class="empty">Hozircha auksion yo‘q.</div>';return}
-  $("auctionList").innerHTML=auctionsCache.map(a=>{
-   const id=a.id??a.auction_id;
-   const title=a.title||"Auksion";
-   const highest=Number(a.highest_bid||a.start_price||0);
-   const min=Number(a.min_next_bid||highest+Number(a.min_increment||1));
-   return `<div class="auction">
-    <h3>${esc(title)}</h3>
-    <p class="muted">${esc(a.description||"")}</p>
-    ${a.image_url?`<img src="${esc(a.image_url)}" style="width:100%;max-height:190px;object-fit:cover;border-radius:10px">`:""}
-    <div class="between"><span class="muted">Eng yuqori taklif</span><b class="reward">${money(highest)} COIN</b></div>
-    <div class="between"><span class="muted">Ishtirokchilar</span><b>${money(a.participant_count)}</b></div>
-    <div class="between"><span class="muted">Keyingi eng kam taklif</span><b>${money(min)} COIN</b></div>
-    <div class="muted">Sizning taklifingiz: ${money(a.my_highest_bid)} COIN</div>
-    <input type="number" id="bid_${esc(id)}" min="${min}" placeholder="Taklif miqdori">
-    <button class="btn" onclick="placeBid('${esc(id)}',${min})">Taklif berish</button>
-    <p class="muted">Eslatma: taklif berilganda COIN darhol yechilmaydi. Auksion yakunida g‘olibning balansidan olinadi.</p>
-   </div>`;
+  const data=await api("/auction/list");
+  auctionsCache=data.auctions||[];
+
+  if(!auctionsCache.length){
+   $("auctionList").innerHTML='<div class="empty">Hozircha auksion yo‘q.</div>';
+   return;
+  }
+
+  $("auctionList").innerHTML=auctionsCache.map(auction=>{
+   const id=String(auction.id??auction.auction_id);
+   const highest=Number(auction.highest_bid||auction.start_price||0);
+   const min=Number(auction.min_next_bid||highest+Number(auction.min_increment||1));
+
+   return `
+    <div class="auction">
+     <h3>${esc(auction.title||"Auksion")}</h3>
+     <p class="muted">${esc(auction.description||"")}</p>
+
+     ${auction.image_url?`
+      <img src="${esc(auction.image_url)}"
+       alt="Auksion rasmi"
+       style="width:100%;max-height:190px;object-fit:cover;border-radius:10px">
+     `:""}
+
+     <div class="between">
+      <span class="muted">Eng yuqori taklif</span>
+      <b class="reward">${money(highest)} COIN</b>
+     </div>
+
+     <div class="between">
+      <span class="muted">Ishtirokchilar</span>
+      <b>${money(auction.participant_count)}</b>
+     </div>
+
+     <div class="between">
+      <span class="muted">Keyingi eng kam taklif</span>
+      <b>${money(min)} COIN</b>
+     </div>
+
+     <p class="muted">Sizning taklifingiz: ${money(auction.my_highest_bid)} COIN</p>
+
+     <input type="number" id="bid_${esc(id)}"
+      min="${min}" step="1" placeholder="Taklif miqdori">
+
+     <button class="btn" onclick="placeBid(${JSON.stringify(id)},${min})">
+      Taklif berish
+     </button>
+
+     <p class="muted">
+      Taklif berilganda COIN darhol yechilmaydi.
+      Auksion yakunida g‘olibning balansidan olinadi.
+     </p>
+    </div>
+   `;
   }).join("");
- }catch(e){$("auctionList").innerHTML='<div class="empty">Xatolik: '+esc(e.message)+'</div>'}
-}
-async function placeBid(id,min){
- const amount=Number($("bid_"+id).value);
- if(!Number.isFinite(amount)||amount<min){toast("Eng kam taklif: "+min);return}
- try{const d=await api("/auction/bid","POST",{auction_id:id,amount});toast(d.message||"Taklif qabul qilindi");loadAuctions()}
- catch(e){toast(e.message)}
+
+ }catch(error){
+  $("auctionList").innerHTML=
+   '<div class="empty">Xatolik: '+esc(error.message)+'</div>';
+ }
 }
 
-$("copyRef").onclick=()=>{
- const s=$("refLink").value;if(!s)return;
- if(navigator.clipboard?.writeText)navigator.clipboard.writeText(s).then(()=>toast("Nusxalandi")).catch(()=>toast("Nusxalash amalga oshmadi"));
- else{ $("refLink").select();document.execCommand("copy");toast("Nusxalandi")}
-};
-async function loadReferral(){
- try{const d=await api("/referral");$("refLink").value=d.referral_link||d.link||""}
- catch(e){console.log(e)}
+async function placeBid(id,min){
+ const input=$("bid_"+id);
+ const amount=Number(input?.value);
+
+ if(!Number.isSafeInteger(amount)||amount<min){
+  toast("Eng kam taklif: "+min+" COIN");
+  return;
+ }
+
+ try{
+  const data=await api("/auction/bid","POST",{
+   auction_id:id,
+   amount:amount
+  });
+
+  toast(data.message||"Taklif qabul qilindi.");
+  loadAuctions();
+
+ }catch(error){
+  toast(error.message);
+ }
 }
-$("transferBtn").onclick=async()=>{
- const user_id=$("transferId").value.trim(),amount=Number($("transferAmount").value);
- if(!user_id||!Number.isInteger(amount)||amount<=0){toast("ID va COIN miqdorini to‘g‘ri kiriting");return}
- if(!confirm(user_id+" ID ga "+amount+" COIN yuborilsinmi?"))return;
- try{const d=await api("/transfer","POST",{user_id,amount});toast(d.message||"Yuborildi");refreshBalance()}
- catch(e){toast(e.message)}
+
+/* =========================
+   YUTGAN AUKSIONLAR
+========================= */
+
+async function loadWonAuctions(){
+ $("wonList").innerHTML='<div class="loader">Yuklanmoqda...</div>';
+
+ try{
+  const data=await api("/auction/won");
+  const list=data.auctions||data.won||[];
+
+  if(!list.length){
+   $("wonList").innerHTML='<div class="empty">Hozircha yutilgan auksion yo‘q.</div>';
+   return;
+  }
+
+  $("wonList").innerHTML=list.map(item=>`
+   <div class="item">
+    <b>${esc(item.title||"Auksion")}</b>
+    <p class="muted">Narx: ${money(item.winning_bid||item.amount)} COIN</p>
+    <p class="muted">Holat: ${esc(item.delivery_status||item.status||"")}</p>
+    ${item.delivery_status!=="received"?`
+     <button class="btn small" onclick="markAuctionReceived('${esc(item.id||item.auction_id)}')">
+      Qabul qildim
+     </button>
+    `:""}
+   </div>
+  `).join("");
+
+ }catch(error){
+  $("wonList").innerHTML='<div class="empty">'+esc(error.message)+'</div>';
+ }
+}
+
+async function markAuctionReceived(id){
+ if(!confirm("Sovrinni qabul qilganingizni tasdiqlaysizmi?"))return;
+
+ try{
+  const data=await api("/auction/won/received","POST",{
+   auction_id:id
+  });
+  toast(data.message||"Tasdiqlandi.");
+  loadWonAuctions();
+ }catch(error){
+  toast(error.message);
+ }
+}
+
+/* =========================
+   REFERAL
+========================= */
+
+async function loadReferral(){
+ try{
+  const data=await api("/referral");
+  $("refLink").value=data.referral_link||data.link||"";
+ }catch(error){
+  console.log("Referral:",error.message);
+ }
+}
+
+$("copyRef").onclick=async()=>{
+ const value=$("refLink").value;
+
+ if(!value){
+  toast("Havola hali tayyor emas.");
+  return;
+ }
+
+ try{
+  if(navigator.clipboard?.writeText){
+   await navigator.clipboard.writeText(value);
+  }else{
+   $("refLink").select();
+   document.execCommand("copy");
+  }
+  toast("Havola nusxalandi.");
+ }catch(error){
+  toast("Nusxalash amalga oshmadi.");
+ }
 };
+
+/* =========================
+   COIN YUBORISH
+========================= */
+
+$("transferBtn").onclick=async()=>{
+ const user_id=validId($("transferId").value);
+ const amount=Number($("transferAmount").value);
+
+ if(!user_id||!Number.isSafeInteger(amount)||amount<=0){
+  toast("Telegram ID va COIN miqdorini to‘g‘ri kiriting.");
+  return;
+ }
+
+ if(String(user_id)===String(me?.id)){
+  toast("O‘zingizga COIN yubora olmaysiz.");
+  return;
+ }
+
+ if(!confirm(user_id+" ID ga "+money(amount)+" COIN yuborilsinmi?"))return;
+
+ try{
+  const data=await api("/transfer","POST",{
+   user_id:user_id,
+   amount:amount
+  });
+
+  toast(data.message||"COIN yuborildi.");
+  $("transferAmount").value="";
+  await refreshBalance();
+
+ }catch(error){
+  toast(error.message);
+ }
+};
+
+/* =========================
+   DEMO DO‘KON
+========================= */
+
 $("shopBtn").onclick=async()=>{
  const amount=Number($("shopAmount").value);
- if(!Number.isInteger(amount)||amount<=0){toast("COIN miqdorini kiriting");return}
- try{const d=await api("/shop/order","POST",{amount});toast(d.message||"Demo buyurtma yaratildi")}
- catch(e){toast(e.message)}
+
+ if(!Number.isSafeInteger(amount)||amount<=0){
+  toast("COIN miqdorini kiriting.");
+  return;
+ }
+
+ try{
+  const data=await api("/shop/order","POST",{
+   amount:amount
+  });
+
+  toast(data.message||"Demo buyurtma yaratildi.");
+  $("shopAmount").value="";
+
+ }catch(error){
+  toast(error.message);
+ }
+};
+
+/* =========================
+   ADMIN PANEL
+========================= */
+
+const adminTabs=[
+ "stats","tasks","pending","users",
+ "auctions","orders","admins","logs"
+];
+
+const tabNames={
+ stats:"Statistika",
+ tasks:"Topshiriqlar",
+ pending:"Tekshiruv",
+ users:"Foydalanuvchilar",
+ auctions:"Auksion",
+ orders:"Buyurtmalar",
+ admins:"Adminlar",
+ logs:"Loglar"
 };
 
 async function checkAdmin(){
  try{
-  const d=await api("/admin/me");
-  admin=!!(d.is_admin||d.admin||d.ok);
-  if(admin){$("adminNav").classList.remove("hidden");$("adminRoot").innerHTML='<div class="muted">Admin panelga xush kelibsiz.</div>'}
- }catch(e){admin=false}
+  const data=await api("/admin/me");
+
+  admin=!!(data.is_admin||data.admin||data.ok);
+  adminPermissions=data.permissions||[];
+
+  if(admin){
+   $("adminNav").classList.remove("hidden");
+   $("adminRoot").innerHTML=
+    '<div class="muted">Admin panelga xush kelibsiz.</div>';
+  }
+
+ }catch(error){
+  admin=false;
+  adminPermissions=[];
+ }
 }
 
-const adminTabs=["stats","tasks","pending","users","auctions","orders","admins","logs"];
-const tabNames={stats:"Statistika",tasks:"Topshiriqlar",pending:"Tekshiruv",users:"Foydalanuvchilar",auctions:"Auksion",orders:"Buyurtmalar",admins:"Adminlar",logs:"Loglar"};
+function hasPermission(permission){
+ return adminPermissions.includes(permission);
+}
+
 function adminShell(){
- $("adminRoot").innerHTML=`<div class="admin-tabs">${adminTabs.map(t=>`<button class="${activeAdminTab===t?"active":""}" onclick="adminTab('${t}')">${tabNames[t]}</button>`).join("")}</div><div id="adminContent"><div class="loader">Yuklanmoqda...</div></div>`;
+ $("adminRoot").innerHTML=`
+  <div class="admin-tabs">
+   ${adminTabs.map(tab=>`
+    <button class="${activeAdminTab===tab?"active":""}"
+     onclick="adminTab('${tab}')">
+     ${tabNames[tab]}
+    </button>
+   `).join("")}
+  </div>
+  <div id="adminContent">
+   <div class="loader">Yuklanmoqda...</div>
+  </div>
+ `;
 }
+
 async function adminTab(tab){
- if(!admin){toast("Ruxsat yo‘q");return}
- activeAdminTab=tab;adminShell();
- const c=$("adminContent");
+ if(!admin){
+  toast("Admin ruxsati yo‘q.");
+  return;
+ }
+
+ if(!adminTabs.includes(tab))return;
+
+ activeAdminTab=tab;
+ adminShell();
+
+ const content=$("adminContent");
+
  try{
+
+  /* STATISTIKA */
   if(tab==="stats"){
-   const d=await api("/admin/stats");
-   c.innerHTML=`<div class="grid2">${Object.entries(d).filter(([k,v])=>typeof v==="number"||typeof v==="string").map(([k,v])=>`<div class="stat"><span class="muted">${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
+   const data=await api("/admin/stats");
+
+   content.innerHTML=`
+    <div class="grid2">
+     ${Object.entries(data)
+      .filter(([key,value])=>
+       typeof value==="number"||typeof value==="string"
+      )
+      .map(([key,value])=>`
+       <div class="stat">
+        <span class="muted">${esc(key)}</span>
+        <b>${esc(value)}</b>
+       </div>
+      `).join("")}
+    </div>
+   `;
   }
-  if(tab==="tasks"){
-   const d=await api("/admin/tasks");
-   const list=d.tasks||[];
-   c.innerHTML=`<div class="card"><h3>Yangi topshiriq</h3><input id="atitle" placeholder="Nomi"><input id="aurl" placeholder="Havola"><input id="areward" type="number" placeholder="Mukofot COIN"><textarea id="adesc" placeholder="Tavsif"></textarea><button class="btn" onclick="adminCreateTask()">Topshiriq yaratish</button></div>`+
-   list.map(t=>`<div class="item"><b>${esc(t.title)}</b><div class="muted">${money(t.reward)} COIN</div><button class="btn danger small" onclick="adminDeleteTask('${esc(t.id)}')">O‘chirish</button></div>`).join("");
+
+  /* TOPSHIRIQLAR */
+  else if(tab==="tasks"){
+   const data=await api("/admin/tasks");
+   const list=data.tasks||[];
+
+   content.innerHTML=`
+    <div class="card">
+     <h3>Yangi topshiriq</h3>
+     <input id="atitle" placeholder="Nomi">
+     <textarea id="adesc" placeholder="Tavsif"></textarea>
+     <select id="atype">
+      <option value="telegram">Telegram</option>
+      <option value="instagram">Instagram</option>
+      <option value="youtube">YouTube</option>
+      <option value="other">Boshqa</option>
+     </select>
+     <input id="aurl" placeholder="Havola">
+     <input id="areward" type="number" min="1" placeholder="Mukofot COIN">
+     <button class="btn" onclick="adminCreateTask()">Topshiriq yaratish</button>
+    </div>
+    ${list.map(task=>`
+     <div class="item">
+      <b>${esc(task.title)}</b>
+      <div class="muted">${money(task.reward)} COIN</div>
+      <div class="muted">ID: ${esc(task.id)}</div>
+      <button class="btn danger small"
+       onclick="adminDeleteTask('${esc(task.id)}')">
+       Faolsizlantirish
+      </button>
+     </div>
+    `).join("")}
+   `;
   }
-  if(tab==="pending"){
-   const d=await api("/admin/tasks/pending");const list=d.submissions||d.pending||[];
-   c.innerHTML=list.length?list.map(s=>`<div class="item"><b>${esc(s.first_name||s.username||("ID "+s.user_id))}</b><p class="muted">Topshiriq: ${esc(s.task_title||s.title||s.task_id)}</p><div class="row"><button class="btn small" onclick="reviewTask('${esc(s.id||s.submission_id)}','approved')">Tasdiqlash</button><button class="btn danger small" onclick="reviewTask('${esc(s.id||s.submission_id)}','rejected')">Rad etish</button></div></div>`).join(""):'<div class="empty">Tekshiriladigan topshiriq yo‘q.</div>';
+
+  /* TOPSHIRIQ TEKSHIRUVI */
+  else if(tab==="pending"){
+   const data=await api("/admin/tasks/pending");
+   const list=data.submissions||data.pending||[];
+
+   content.innerHTML=list.length?
+    list.map(item=>`
+     <div class="item">
+      <b>${esc(item.first_name||item.username||("ID "+item.user_id))}</b>
+      <p class="muted">Topshiriq: ${esc(item.task_title||item.title||item.task_id)}</p>
+      <div class="row">
+       <button class="btn small"
+        onclick="reviewTask('${esc(item.id||item.submission_id)}','approved')">
+        Tasdiqlash
+       </button>
+       <button class="btn danger small"
+        onclick="reviewTask('${esc(item.id||item.submission_id)}','rejected')">
+        Rad etish
+       </button>
+      </div>
+     </div>
+    `).join("")
+    :'<div class="empty">Tekshiriladigan topshiriq yo‘q.</div>';
   }
-  if(tab==="users"){
-   c.innerHTML=`<div class="card"><input id="userSearch" placeholder="Telegram ID yoki username"><button class="btn" onclick="searchUsers()">Qidirish</button></div><div id="userResults"></div>`;
+
+  /* FOYDALANUVCHILAR */
+  else if(tab==="users"){
+   content.innerHTML=`
+    <div class="card">
+     <input id="userSearch" placeholder="Telegram ID yoki username">
+     <button class="btn" onclick="searchUsers()">Qidirish</button>
+    </div>
+    <div id="userResults"></div>
+   `;
   }
-  if(tab==="auctions"){
-   const d=await api("/admin/auctions");const list=d.auctions||[];
-   c.innerHTML=`<div class="card"><h3>Auksion yaratish</h3><input id="auctionTitle" placeholder="Nomi"><textarea id="auctionDesc" placeholder="Tavsif"></textarea><input id="auctionImage" placeholder="Rasm URL (ixtiyoriy)"><label class="muted">Boshlanish vaqti</label><input id="auctionStart" type="datetime-local"><label class="muted">Tugash vaqti</label><input id="auctionEnd" type="datetime-local"><input id="auctionPrice" type="number" placeholder="Boshlang‘ich narx"><input id="auctionStep" type="number" placeholder="Minimal oshirish"><button class="btn" onclick="createAuction()">Auksion yaratish</button></div>`+
-   list.map(a=>`<div class="item"><b>${esc(a.title)}</b><p class="muted">ID: ${esc(a.id)} | Holat: ${esc(a.status||"")}</p><button class="btn danger small" onclick="cancelAuction('${esc(a.id)}')">Bekor qilish</button><button class="btn secondary small" onclick="deliveredAuction('${esc(a.id)}')">Topshirildi</button></div>`).join("");
+
+  /* AUKSION BOSHQARUVI */
+  else if(tab==="auctions"){
+   const data=await api("/admin/auctions");
+   const list=data.auctions||[];
+
+   content.innerHTML=`
+    <div class="card">
+     <h3>Auksion yaratish</h3>
+     <input id="auctionTitle" placeholder="Nomi">
+     <textarea id="auctionDesc" placeholder="Tavsif"></textarea>
+     <input id="auctionImage" placeholder="Rasm URL (ixtiyoriy)">
+     <label class="muted">Boshlanish vaqti</label>
+     <input id="auctionStart" type="datetime-local">
+     <label class="muted">Tugash vaqti</label>
+     <input id="auctionEnd" type="datetime-local">
+     <input id="auctionPrice" type="number" min="1" placeholder="Boshlang‘ich narx">
+     <input id="auctionStep" type="number" min="1" placeholder="Minimal oshirish">
+     <button class="btn" onclick="createAuction()">Auksion yaratish</button>
+    </div>
+    ${list.map(item=>`
+     <div class="item">
+      <b>${esc(item.title)}</b>
+      <p class="muted">ID: ${esc(item.id)} | Holat: ${esc(item.status||"")}</p>
+      <button class="btn danger small"
+       onclick="cancelAuction('${esc(item.id)}')">
+       Bekor qilish
+      </button>
+      <button class="btn secondary small"
+       onclick="deliveredAuction('${esc(item.id)}')">
+       Topshirildi
+      </button>
+     </div>
+    `).join("")}
+   `;
   }
-  if(tab==="orders"){
-   const d=await api("/admin/shop/orders");const list=d.orders||[];
-   c.innerHTML=list.length?list.map(o=>`<div class="item"><b>Buyurtma #${esc(o.id)}</b><p class="muted">User: ${esc(o.user_id)} | ${money(o.amount)} COIN | ${esc(o.status)}</p><select id="order_${esc(o.id)}"><option value="pending">Kutilmoqda</option><option value="approved">Tasdiqlandi</option><option value="rejected">Rad etildi</option><option value="completed">Bajarildi</option></select><button class="btn small" onclick="updateOrder('${esc(o.id)}')">Saqlash</button></div>`).join(""):'<div class="empty">Buyurtmalar yo‘q.</div>';
+
+  /* DO‘KON BUYURTMALARI */
+  else if(tab==="orders"){
+   const data=await api("/admin/shop/orders");
+   const list=data.orders||[];
+
+   content.innerHTML=list.length?
+    list.map(order=>`
+     <div class="item">
+      <b>Buyurtma #${esc(order.id)}</b>
+      <p class="muted">
+       User: ${esc(order.user_id)} |
+       ${money(order.amount)} COIN |
+       ${esc(order.status)}
+      </p>
+      <select id="order_${esc(order.id)}">
+       <option value="pending">Kutilmoqda</option>
+       <option value="approved">Tasdiqlandi</option>
+       <option value="rejected">Rad etildi</option>
+       <option value="completed">Bajarildi</option>
+      </select>
+      <button class="btn small" onclick="updateOrder('${esc(order.id)}')">
+       Saqlash
+      </button>
+     </div>
+    `).join("")
+    :'<div class="empty">Buyurtmalar yo‘q.</div>';
   }
-  if(tab==="admins"){
-   const d=await api("/admin/admins");const list=d.admins||[];
-   c.innerHTML=`<div class="card"><h3>Admin qo‘shish</h3><input id="newAdminId" type="number" placeholder="Telegram ID"><button class="btn" onclick="addAdmin()">Admin qo‘shish</button></div>`+list.map(a=>`<div class="item">ID: ${esc(a.user_id||a.id)} <button class="btn danger small" onclick="removeAdmin('${esc(a.user_id||a.id)}')">O‘chirish</button></div>`).join("");
+
+  /* ADMINLAR */
+  else if(tab==="admins"){
+   const data=await api("/admin/admins");
+   const list=data.admins||[];
+
+   content.innerHTML=`
+    <div class="card">
+     <h3>Admin qo‘shish</h3>
+     <input id="newAdminId" type="number" placeholder="Telegram ID">
+     <p class="muted">Yangi admin uchun ruxsatlar server tomonidan belgilanadi.</p>
+     <button class="btn" onclick="addAdmin()">Admin qo‘shish</button>
+    </div>
+    ${list.map(item=>`
+     <div class="item">
+      ID: ${esc(item.user_id||item.id)}
+      <button class="btn danger small"
+       onclick="removeAdmin('${esc(item.user_id||item.id)}')">
+       O‘chirish
+      </button>
+     </div>
+    `).join("")}
+   `;
   }
-  if(tab==="logs"){
-   const d=await api("/admin/logs");const list=d.logs||[];
-   c.innerHTML=list.length?list.map(x=>`<div class="item"><pre>${esc(JSON.stringify(x,null,2))}</pre></div>`).join(""):'<div class="empty">Loglar yo‘q.</div>';
+
+  /* LOGlar */
+  else if(tab==="logs"){
+   const data=await api("/admin/logs");
+   const list=data.logs||[];
+
+   content.innerHTML=list.length?
+    list.map(item=>`
+     <div class="item">
+      <pre>${esc(JSON.stringify(item,null,2))}</pre>
+     </div>
+    `).join("")
+    :'<div class="empty">Loglar yo‘q.</div>';
   }
- }catch(e){c.innerHTML='<div class="empty">Admin xatosi: '+esc(e.message)+'</div>'}
+
+ }catch(error){
+  content.innerHTML=
+   '<div class="empty">Admin xatosi: '+esc(error.message)+'</div>';
+ }
 }
+
+/* ADMIN: TOPSHIRIQ YARATISH */
+
 async function adminCreateTask(){
- const body={title:$("atitle").value,url:$("aurl").value,reward:Number($("areward").value),description:$("adesc").value};
- if(!body.title||!body.reward){toast("Nomi va mukofotni kiriting");return}
- try{await api("/admin/tasks","POST",body);toast("Topshiriq yaratildi");adminTab("tasks")}
- catch(e){toast(e.message)}
-}
-async function adminDeleteTask(id){
- if(!confirm("Topshiriq o‘chirilsinmi?"))return;
- try{await api("/admin/tasks/"+id,"POST",{active:false});toast("So‘rov yuborildi");adminTab("tasks")}
- catch(e){toast(e.message)}
-}
-async function reviewTask(id,status){
- try{await api("/admin/tasks/review","POST",{submission_id:id,status});toast("Tekshiruv saqlandi");adminTab("pending")}
- catch(e){toast(e.message)}
-}
-async function searchUsers(){
- const q=$("userSearch").value.trim();if(!q)return;
- const out=$("userResults");out.innerHTML='<div class="loader">Qidirilmoqda...</div>';
+ const body={
+  title:$("atitle").value.trim(),
+  description:$("adesc").value.trim(),
+  task_type:$("atype").value,
+  url:$("aurl").value.trim(),
+  reward:Number($("areward").value)
+ };
+
+ if(!body.title||!Number.isSafeInteger(body.reward)||body.reward<=0){
+  toast("Nomi va mukofotni to‘g‘ri kiriting.");
+  return;
+ }
+
  try{
-  const d=await api("/admin/users?q="+encodeURIComponent(q));const list=d.users||[];
-  out.innerHTML=list.length?list.map(u=>`<div class="item"><b>${esc(u.first_name||u.username||"User")}</b><p class="muted">ID: ${esc(u.user_id)} | Balans: ${money(u.balance)} | Energiya: ${money(u.energy)}</p><div class="row"><button class="btn small" onclick="userAction('${esc(u.user_id)}','block')">Bloklash</button><button class="btn secondary small" onclick="userAction('${esc(u.user_id)}','unblock')">Blokdan chiqarish</button></div><input id="coin_${esc(u.user_id)}" type="number" placeholder="COIN miqdori"><div class="row"><button class="btn small" onclick="userAction('${esc(u.user_id)}','add_coins')">COIN qo‘shish</button><button class="btn danger small" onclick="userAction('${esc(u.user_id)}','remove_coins')">COIN ayirish</button></div></div>`).join(""):'<div class="empty">Foydalanuvchi topilmadi.</div>';
- }catch(e){out.innerHTML='<div class="empty">'+esc(e.message)+'</div>'}
+  await api("/admin/tasks","POST",body);
+  toast("Topshiriq yaratildi.");
+  adminTab("tasks");
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* ADMIN: TOPSHIRIQNI FAOLSIZLANTIRISH */
+
+async function adminDeleteTask(id){
+ if(!confirm("Topshiriq faolsizlantirilsinmi?"))return;
+
+ try{
+  await api("/admin/tasks/"+encodeURIComponent(id),"DELETE");
+  toast("Topshiriq faolsizlantirildi.");
+  adminTab("tasks");
+ }catch(error){
+  toast(error.message);
+ }
+}
+
+/* ADMIN: TOPSHIRIQNI TEKSHIRISH */
+
+async function reviewTask(id,status){
+ try{
+  const data=await api("/admin/tasks/review","POST",{
+   submission_id:id,
+   status:status
+  });
+
+  toast(data.message||"Tekshiruv saqlandi.");
+  adminTab("pending");
+
+ }catch(error){
+  toast(error.message);
+ }
+}
+
+/* ADMIN: USER QIDIRISH */
+
+async function searchUsers(){
+ const query=$("userSearch").value.trim();
+
+ if(!query)return;
+
+ const output=$("userResults");
+ output.innerHTML='<div class="loader">Qidirilmoqda...</div>';
+
+ try{
+  const data=await api("/admin/users?q="+encodeURIComponent(query));
+  const list=data.users||[];
+
+  output.innerHTML=list.length?
+   list.map(user=>{
+    const id=String(user.user_id);
+
+    return `
+     <div class="item">
+      <b>${esc(user.first_name||user.username||"User")}</b>
+      <p class="muted">
+       ID: ${esc(id)} |
+       Balans: ${money(user.balance)} |
+       Energiya: ${money(user.energy)}
+      </p>
+      <div class="row">
+       <button class="btn small"
+        onclick="userAction('${esc(id)}','block')">
+        Bloklash
+       </button>
+       <button class="btn secondary small"
+        onclick="userAction('${esc(id)}','unblock')">
+        Blokdan chiqarish
+       </button>
+      </div>
+      <input id="coin_${esc(id)}" type="number" placeholder="COIN miqdori">
+      <div class="row">
+       <button class="btn small"
+        onclick="userAction('${esc(id)}','add_coins')">
+        COIN qo‘shish
+       </button>
+       <button class="btn danger small"
+        onclick="userAction('${esc(id)}','remove_coins')">
+        COIN ayirish
+       </button>
+      </div>
+     </div>
+    `;
+   }).join("")
+   :'<div class="empty">Foydalanuvchi topilmadi.</div>';
+
+ }catch(error){
+  output.innerHTML='<div class="empty">'+esc(error.message)+'</div>';
+ }
+}
+
 async function userAction(user_id,action){
  const amount=Number($("coin_"+user_id)?.value||0);
- try{await api("/admin/users/action","POST",{user_id,action,amount});toast("Amal bajarildi");searchUsers()}
- catch(e){toast(e.message)}
+
+ if(["add_coins","remove_coins"].includes(action)){
+  if(!Number.isSafeInteger(amount)||amount<=0){
+   toast("COIN miqdorini kiriting.");
+   return;
+  }
+ }
+
+ if(!confirm("Ushbu amal bajarilsinmi?"))return;
+
+ try{
+  const data=await api("/admin/users/action","POST",{
+   user_id:user_id,
+   action:action,
+   amount:amount
+  });
+
+  toast(data.message||"Amal bajarildi.");
+  searchUsers();
+
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* ADMIN: AUKSION YARATISH */
+
 async function createAuction(){
- const starts=$("auctionStart").value,ends=$("auctionEnd").value;
- const body={title:$("auctionTitle").value,description:$("auctionDesc").value,image_url:$("auctionImage").value,starts_at:starts?new Date(starts).toISOString():null,ends_at:ends?new Date(ends).toISOString():null,start_price:Number($("auctionPrice").value),min_increment:Number($("auctionStep").value)};
- if(!body.title||!body.ends_at||!body.start_price){toast("Majburiy maydonlarni to‘ldiring");return}
- try{await api("/admin/auctions","POST",body);toast("Auksion yaratildi");adminTab("auctions")}
- catch(e){toast(e.message)}
+ const title=$("auctionTitle").value.trim();
+ const starts=$("auctionStart").value;
+ const ends=$("auctionEnd").value;
+ const startPrice=Number($("auctionPrice").value);
+ const step=Number($("auctionStep").value||1);
+
+ if(!title||!starts||!ends||
+    !Number.isSafeInteger(startPrice)||startPrice<=0||
+    !Number.isSafeInteger(step)||step<=0){
+  toast("Barcha majburiy maydonlarni to‘ldiring.");
+  return;
+ }
+
+ const startMs=new Date(starts).getTime();
+ const endMs=new Date(ends).getTime();
+
+ if(!Number.isFinite(startMs)||!Number.isFinite(endMs)||endMs<=startMs){
+  toast("Auksion vaqtlarini tekshiring.");
+  return;
+ }
+
+ const body={
+  title:title,
+  description:$("auctionDesc").value.trim(),
+  image_url:$("auctionImage").value.trim(),
+  starts_at:Math.floor(startMs/1000),
+  ends_at:Math.floor(endMs/1000),
+  start_price:startPrice,
+  min_increment:step
+ };
+
+ try{
+  const data=await api("/admin/auctions","POST",body);
+  toast(data.message||"Auksion yaratildi.");
+  adminTab("auctions");
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* ADMIN: AUKSIONNI BEKOR QILISH */
+
 async function cancelAuction(id){
  if(!confirm("Auksion bekor qilinsinmi?"))return;
- try{await api("/admin/auctions/"+id+"/cancel","POST",{});toast("Auksion bekor qilindi");adminTab("auctions")}
- catch(e){toast(e.message)}
+
+ try{
+  const data=await api(
+   "/admin/auctions/"+encodeURIComponent(id)+"/cancel",
+   "POST",
+   {}
+  );
+
+  toast(data.message||"Auksion bekor qilindi.");
+  adminTab("auctions");
+
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* ADMIN: SOVRIN TOPSHIRILDI */
+
 async function deliveredAuction(id){
  if(!confirm("Sovrin topshirilgan deb belgilansinmi?"))return;
- try{await api("/admin/auctions/"+id+"/delivered","POST",{});toast("Saqlandi");adminTab("auctions")}
- catch(e){toast(e.message)}
+
+ try{
+  const data=await api(
+   "/admin/auctions/"+encodeURIComponent(id)+"/delivered",
+   "POST",
+   {}
+  );
+
+  toast(data.message||"Saqlandi.");
+  adminTab("auctions");
+
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* ADMIN: BUYURTMA */
+
 async function updateOrder(id){
  const status=$("order_"+id).value;
- try{await api("/admin/shop/orders/"+id,"POST",{status});toast("Buyurtma yangilandi");adminTab("orders")}
- catch(e){toast(e.message)}
+
+ try{
+  const data=await api(
+   "/admin/shop/orders/"+encodeURIComponent(id),
+   "POST",
+   {status:status}
+  );
+
+  toast(data.message||"Buyurtma yangilandi.");
+  adminTab("orders");
+
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* ADMIN: ADMIN QO‘SHISH */
+
 async function addAdmin(){
- const user_id=$("newAdminId").value;
- if(!user_id){toast("ID kiriting");return}
- try{await api("/admin/admins","POST",{user_id});toast("Admin qo‘shildi");adminTab("admins")}
- catch(e){toast(e.message)}
+ const user_id=validId($("newAdminId").value);
+
+ if(!user_id){
+  toast("Telegram ID kiriting.");
+  return;
+ }
+
+ if(!confirm("Ushbu foydalanuvchi admin qilinsinmi?"))return;
+
+ try{
+  const data=await api("/admin/admins","POST",{
+   user_id:user_id,
+   permissions:["tasks","auction","users","shop","statistics"]
+  });
+
+  toast(data.message||"Admin qo‘shildi.");
+  adminTab("admins");
+
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* ADMIN: ADMINNI O‘CHIRISH */
+
 async function removeAdmin(id){
  if(!confirm("Admin o‘chirilsinmi?"))return;
- try{await api("/admin/admins/"+id,"DELETE");toast("Admin o‘chirildi");adminTab("admins")}
- catch(e){toast(e.message)}
+
+ try{
+  const data=await api(
+   "/admin/admins/"+encodeURIComponent(id),
+   "DELETE"
+  );
+
+  toast(data.message||"Admin o‘chirildi.");
+  adminTab("admins");
+
+ }catch(error){
+  toast(error.message);
+ }
 }
+
+/* =========================
+   ISHGA TUSHIRISH
+========================= */
 
 async function start(){
  profileUI();
+
+ if(!initData){
+  showConnection("TELEGRAM KERAK");
+  toast("Mini Appni Telegram bot ichidan oching.");
+  return;
+ }
+
  await login();
  await loadReferral();
 }
+
 start();
-setInterval(()=>{if(initData)refreshBalance()},30000);
+
+/* Balansni davriy yangilash */
+setInterval(()=>{
+ if(initData&&!sending&&pending===0&&inFlight===0){
+  refreshBalance();
+ }
+},30000);
+
+/* Sahifa yopilishidan oldin yuborilmagan taplar haqida ogohlantirish */
+window.addEventListener("pagehide",()=>{
+ if(pending>0||inFlight>0){
+  console.log("Yuborilmagan taplar:",pending+inFlight);
+ }
+});
+
 </script>
 </body>
 </html>
