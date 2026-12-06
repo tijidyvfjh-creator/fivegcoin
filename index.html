@@ -1058,6 +1058,7 @@ async function submitTask(id){
    AUKSIONLAR
 ========================= */
 
+
 async function loadAuctions(){
 
  $("auctionList").innerHTML=
@@ -1131,8 +1132,9 @@ async function loadAuctions(){
       step="1"
       placeholder="Taklif miqdori">
 
-     <button class="btn"
-      onclick="placeBid(${JSON.stringify(id)},${min})">
+     <button type="button" class="btn"
+      data-auction-id="${esc(id)}"
+      data-auction-min="${min}">
       Taklif berish
      </button>
 
@@ -1146,6 +1148,19 @@ async function loadAuctions(){
 
   }).join("");
 
+  $("auctionList").querySelectorAll("[data-auction-id]").forEach(button=>{
+
+   button.addEventListener("click",()=>{
+
+    placeBid(
+     button.dataset.auctionId,
+     Number(button.dataset.auctionMin)
+    );
+
+   });
+
+  });
+
  }catch(error){
 
   $("auctionList").innerHTML=
@@ -1154,6 +1169,7 @@ async function loadAuctions(){
  }
 
 }
+
 
 async function placeBid(id,min){
 
