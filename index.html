@@ -297,26 +297,34 @@ async function api(path,method="GET",body=null){
    SAHIFALAR
 ========================= */
 
-function showPage(name){
- if(name==="admin"&&!admin){
-  toast("Admin ruxsati yo‘q.");
-  return;
- }
+function showPage(name) {
+    const pages = ["home", "tasks", "auction", "profile"];
 
- document.querySelectorAll(".page").forEach(page=>{
-  page.classList.toggle("active",page.id===name);
- });
+    if (!pages.includes(name)) return;
 
- document.querySelectorAll(".navbtn").forEach(button=>{
-  button.classList.toggle("active",button.dataset.page===name);
- });
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
 
- if(name==="tasks")loadTasks();
- if(name==="auctions"){
-  loadAuctions();
-  loadWonAuctions();
- }
- if(name==="admin")adminTab(activeAdminTab);
+    const selectedPage = document.getElementById(name);
+
+    if (selectedPage) {
+        selectedPage.classList.add("active");
+    }
+
+    document.querySelectorAll(".nav-btn").forEach(btn => {
+        btn.classList.toggle(
+            "active",
+            btn.dataset.page === name
+        );
+    });
+
+    currentPage = name;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
 }
 
 /* =========================
