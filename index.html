@@ -1996,6 +1996,7 @@ toast("TUGMA BOSILDI: "+id+" / "+status);
 
 /* FOYDALANUVCHI QIDIRISH */
 
+
 async function searchUsers(){
 
  const query=$("userSearch").value.trim();
@@ -2022,12 +2023,9 @@ async function searchUsers(){
     const id=String(user.user_id);
 
     return `
-
      <div class="item">
 
-      <b>
-       ${esc(user.first_name||user.username||"User")}
-      </b>
+      <b>${esc(user.first_name||user.username||"User")}</b>
 
       <p class="muted">
        ID: ${esc(id)} |
@@ -2037,13 +2035,15 @@ async function searchUsers(){
 
       <div class="row">
 
-       <button class="btn small"
-        onclick="userAction(${JSON.stringify(id)},'block')">
+       <button type="button" class="btn small"
+        data-user-id="${esc(id)}"
+        data-user-action="block">
         Bloklash
        </button>
 
-       <button class="btn secondary small"
-        onclick="userAction(${JSON.stringify(id)},'unblock')">
+       <button type="button" class="btn secondary small"
+        data-user-id="${esc(id)}"
+        data-user-action="unblock">
         Blokdan chiqarish
        </button>
 
@@ -2055,25 +2055,39 @@ async function searchUsers(){
 
       <div class="row">
 
-       <button class="btn small"
-        onclick="userAction(${JSON.stringify(id)},'add_coins')">
+       <button type="button" class="btn small"
+        data-user-id="${esc(id)}"
+        data-user-action="add_coins">
         COIN qo‘shish
        </button>
 
-       <button class="btn danger small"
-        onclick="userAction(${JSON.stringify(id)},'remove_coins')">
+       <button type="button" class="btn danger small"
+        data-user-id="${esc(id)}"
+        data-user-action="remove_coins">
         COIN ayirish
        </button>
 
       </div>
 
      </div>
-
     `;
 
    }).join("")
 
    :'<div class="empty">Foydalanuvchi topilmadi.</div>';
+
+  output.querySelectorAll("[data-user-action]").forEach(button=>{
+
+   button.addEventListener("click",()=>{
+
+    userAction(
+     button.dataset.userId,
+     button.dataset.userAction
+    );
+
+   });
+
+  });
 
  }catch(error){
 
@@ -2083,6 +2097,7 @@ async function searchUsers(){
  }
 
 }
+
 
 /* FOYDALANUVCHI AMALLARI */
 
