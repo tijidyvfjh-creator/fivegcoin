@@ -1611,6 +1611,7 @@ async function adminTab(tab){
 
   }
 
+  
   /* TEKSHIRUV */
   else if(tab==="pending"){
 
@@ -1635,13 +1636,15 @@ async function adminTab(tab){
 
       <div class="row">
 
-       <button class="btn small"
-        onclick="reviewTask(${JSON.stringify(String(item.id||item.submission_id))},'approved')">
+       <button type="button" class="btn small"
+        data-review-id="${esc(item.id??item.submission_id??"")}"
+        data-review-status="approved">
         Tasdiqlash
        </button>
 
-       <button class="btn danger small"
-        onclick="reviewTask(${JSON.stringify(String(item.id||item.submission_id))},'rejected')">
+       <button type="button" class="btn danger small"
+        data-review-id="${esc(item.id??item.submission_id??"")}"
+        data-review-status="rejected">
         Rad etish
        </button>
 
@@ -1653,7 +1656,21 @@ async function adminTab(tab){
 
     :'<div class="empty">Tekshiriladigan topshiriq yo‘q.</div>';
 
+   content.querySelectorAll("[data-review-status]").forEach(button=>{
+
+    button.addEventListener("click",()=>{
+
+     reviewTask(
+      button.dataset.reviewId,
+      button.dataset.reviewStatus
+     );
+
+    });
+
+   });
+
   }
+
 
   /* FOYDALANUVCHILAR */
   else if(tab==="users"){
