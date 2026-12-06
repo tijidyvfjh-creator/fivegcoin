@@ -1930,7 +1930,24 @@ async function adminDeleteTask(id){
 
 /* TOPSHIRIQNI TEKSHIRISH */
 
+
 async function reviewTask(id,status){
+
+ if(!id){
+  toast("Topshiriq ID raqami topilmadi.");
+  return;
+ }
+
+ if(status!=="approved" && status!=="rejected"){
+  toast("Noto‘g‘ri amal.");
+  return;
+ }
+
+ const message=status==="approved"
+  ?"Topshiriq tasdiqlansinmi? Foydalanuvchiga COIN beriladi."
+  :"Topshiriq rad etilsinmi?";
+
+ if(!confirm(message))return;
 
  try{
 
@@ -1939,15 +1956,26 @@ async function reviewTask(id,status){
    status:status
   });
 
-  toast(data.message||"Tekshiruv saqlandi.");
+  if(data.ok===false){
+   throw new Error(data.error||data.message||"Amal bajarilmadi.");
+  }
 
-  adminTab("pending");
+  if(status==="approved"){
+   toast("Tasdiqlandi! COIN foydalanuvchiga berildi.");
+  }else{
+   toast("Rad etildi.");
+  }
+
+  await adminTab("pending");
 
  }catch(error){
-  toast(error.message);
+
+  toast("Xatolik: "+error.message);
+
  }
 
 }
+
 
 /* FOYDALANUVCHI QIDIRISH */
 
