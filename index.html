@@ -930,6 +930,7 @@ $("upgradeBtn").onclick=async()=>{
    TOPSHIRIQLAR
 ========================= */
 
+
 async function loadTasks(){
 
  $("taskList").innerHTML=
@@ -938,25 +939,21 @@ async function loadTasks(){
  try{
 
   const data=await api("/tasks");
-
   tasksCache=data.tasks||[];
 
   if(!tasksCache.length){
-
    $("taskList").innerHTML=
     '<div class="empty">Hozircha topshiriqlar yo‘q.</div>';
-
    return;
   }
 
   $("taskList").innerHTML=tasksCache.map(task=>{
 
-   const id=task.id??task.task_id;
-   const url=task.url||task.link||"";
+   const id=String(task.id??task.task_id??"");
+   const url=String(task.url||task.link||"");
 
    return `
     <div class="task">
-
      <div class="between">
       <b>${esc(task.title||"Topshiriq")}</b>
       <span class="reward">
@@ -968,22 +965,37 @@ async function loadTasks(){
       ${esc(task.description||"Topshiriqni bajaring.")}
      </p>
 
-     ${url?`
-      <button class="btn secondary"
-       onclick="openTask(${JSON.stringify(String(url))})">
+     ${url ? `
+      <button type="button" class="btn secondary"
+       data-action="open-task"
+       data-url="${esc(url)}">
        Topshiriqni ochish
       </button>
-     `:""}
+     ` : ""}
 
-     <button class="btn"
-      onclick="submitTask(${JSON.stringify(String(id))})">
+     <button type="button" class="btn"
+      data-action="submit-task"
+      data-id="${esc(id)}">
       Tekshiruvga yuborish
      </button>
-
     </div>
    `;
 
   }).join("");
+
+  $("taskList").querySelectorAll('[data-action="open-task"]')
+   .forEach(button=>{
+    button.addEventListener("click",()=>{
+     openTask(button.dataset.url);
+    });
+   });
+
+  $("taskList").querySelectorAll('[data-action="submit-task"]')
+   .forEach(button=>{
+    button.addEventListener("click",()=>{
+     submitTask(button.dataset.id);
+    });
+   });
 
  }catch(error){
 
@@ -991,24 +1003,8 @@ async function loadTasks(){
    '<div class="empty">Xatolik: '+esc(error.message)+'</div>';
 
  }
-
 }
 
-function openTask(url){
-
- try{
-
-  if(tg?.openLink){
-   tg.openLink(url);
-  }else{
-   window.open(url,"_blank","noopener");
-  }
-
- }catch(error){
-  toast("Havolani ochib bo‘lmadi.");
- }
-
-}
 
 async function submitTask(id){
 
