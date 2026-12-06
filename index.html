@@ -1171,10 +1171,13 @@ async function loadAuctions(){
 }
 
 
+
 async function placeBid(id,min){
 
- const input=$("bid_"+id);
+ console.log("BID BUTTON BOSILDI",id,min);
+ alert("Taklif tugmasi ishladi!");
 
+ const input=$("bid_"+id);
  const amount=Number(input?.value);
 
  if(!Number.isSafeInteger(amount)||amount<min){
@@ -1183,21 +1186,19 @@ async function placeBid(id,min){
  }
 
  try{
-
   const data=await api("/auction/bid","POST",{
    auction_id:id,
    amount:amount
   });
 
   toast(data.message||"Taklif qabul qilindi.");
-
-  loadAuctions();
+  await loadAuctions();
 
  }catch(error){
-  toast(error.message);
+  alert("Xatolik: "+error.message);
  }
-
 }
+
 
 /* =========================
    YUTGAN AUKSIONLAR
