@@ -931,6 +931,36 @@ $("upgradeBtn").onclick=async()=>{
 ========================= */
 
 
+function openTask(rawUrl){
+
+ const url=String(rawUrl||"").trim();
+
+ if(!url){
+  toast("Topshiriq havolasi mavjud emas.");
+  return;
+ }
+
+ try{
+
+  const parsed=new URL(url);
+
+  if(!["https:","http:"].includes(parsed.protocol)){
+   toast("Havola noto‘g‘ri.");
+   return;
+  }
+
+  if(tg?.openLink){
+   tg.openLink(parsed.href);
+  }else{
+   window.open(parsed.href,"_blank");
+  }
+
+ }catch(error){
+  toast("Havola noto‘g‘ri.");
+ }
+
+}
+
 async function loadTasks(){
 
  $("taskList").innerHTML=
