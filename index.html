@@ -298,6 +298,11 @@ async function api(path,method="GET",body=null){
 ========================= */
 
 function showPage(name){
+ if(name==="admin"&&!admin){
+  toast("Admin ruxsati yo‘q.");
+  return;
+ }
+
  document.querySelectorAll(".page").forEach(page=>{
   page.classList.toggle("active",page.id===name);
  });
@@ -313,12 +318,6 @@ function showPage(name){
  }
  if(name==="admin")adminTab(activeAdminTab);
 }
-
-document.querySelectorAll(".navbtn").forEach(button=>{
- button.addEventListener("click",()=>{
-  showPage(button.dataset.page);
- });
-});
 
 /* =========================
    BALANS VA ENERGIYA
@@ -851,26 +850,32 @@ const tabNames={
 };
 
 async function checkAdmin(){
+ admin=false;
+ adminPermissions=[];
+ $("adminNav").classList.add("hidden");
+
  try{
   const data=await api("/admin/me");
 
-  admin=!!(data.is_admin||data.admin||data.ok);
-  adminPermissions=data.permissions||[];
+  // Faqat haqiqiy adminlik belgisi tekshiriladi.
+  admin=data.is_admin===true||data.admin===true;
+  adminPermissions=Array.isArray(data.permissions)
+   ?data.permissions
+   :[];
 
   if(admin){
    $("adminNav").classList.remove("hidden");
    $("adminRoot").innerHTML=
     '<div class="muted">Admin panelga xush kelibsiz.</div>';
+  }else{
+   $("adminNav").classList.add("hidden");
   }
 
  }catch(error){
   admin=false;
   adminPermissions=[];
+  $("adminNav").classList.add("hidden");
  }
-}
-
-function hasPermission(permission){
- return adminPermissions.includes(permission);
 }
 
 function adminShell(){
