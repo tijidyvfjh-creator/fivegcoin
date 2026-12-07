@@ -1,4 +1,3 @@
-Qasd
 <!DOCTYPE html>
 <html lang="uz">
 <head>
@@ -216,6 +215,39 @@ nav{
  border:2px solid var(--gold);
 }
 .profile-head{display:flex;align-items:center;gap:13px}
+
+/* REYTING CSS */
+.leader-row{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:10px;
+}
+.leader-left{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ min-width:0;
+}
+.leader-avatar{
+ width:42px;
+ height:42px;
+ min-width:42px;
+ height:42px;
+ border-radius:50%;
+ object-fit:cover;
+ background:#292929;
+ border:1px solid var(--gold);
+}
+.leader-initial{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:var(--gold);
+ font-weight:bold;
+}
+.leader-name{overflow-wrap:anywhere}
+
 .loader,.empty{
  text-align:center;
  padding:20px;
@@ -280,7 +312,6 @@ pre{
 
 <main>
 
-<!-- BOSH SAHIFA -->
 <section id="home" class="page active">
 
  <div class="card balance">
@@ -330,7 +361,6 @@ pre{
 
 </section>
 
-<!-- TOPSHIRIQLAR -->
 <section id="tasks" class="page">
  <h2>Topshiriqlar</h2>
  <p class="section-note">
@@ -339,7 +369,6 @@ pre{
  <div id="taskList" class="loader">Yuklanmoqda...</div>
 </section>
 
-<!-- AUKSION -->
 <section id="auctions" class="page">
  <h2>Auksion</h2>
  <p class="section-note">
@@ -365,6 +394,37 @@ pre{
     <div class="muted" id="profileId"></div>
    </div>
   </div>
+ </div>
+
+ <!-- REYTING -->
+ <div class="card">
+  <h3>🏆 Reyting</h3>
+  <p class="muted">
+   Eng ko‘p COIN yig‘gan TOP-100 foydalanuvchi.
+  </p>
+  <button class="btn" id="leaderboardBtn">
+   Reytingni ko‘rish
+  </button>
+ </div>
+
+ <div id="leaderboardBox" class="hidden">
+
+  <div class="card">
+   <div class="between">
+    <h3>🏆 Sizning natijangiz</h3>
+    <button class="btn secondary small" id="leaderboardRefresh">
+     Yangilash
+    </button>
+   </div>
+   <div class="amount" id="myRank">—</div>
+   <div class="muted" id="myRankInfo"></div>
+  </div>
+
+  <h3>TOP-100 foydalanuvchilar</h3>
+  <div id="leaderboardList">
+   <div class="loader">Yuklanmoqda...</div>
+  </div>
+
  </div>
 
  <div class="card">
@@ -396,7 +456,6 @@ pre{
 
 </section>
 
-<!-- ADMIN -->
 <section id="admin" class="page">
  <h2>Admin panel</h2>
  <div id="adminRoot">
@@ -406,7 +465,6 @@ pre{
 
 </main>
 
-<!-- MENYU -->
 <nav>
  <div class="navinner">
 
@@ -437,10 +495,6 @@ pre{
 
 <script>
 "use strict";
-
-/* =========================
-   SOZLAMALAR
-========================= */
 
 const API="https://fivegcoin-backend.onrender.com";
 
@@ -474,17 +528,13 @@ let auctionsCache=[];
 let sendTimer=null;
 let toastTimer=null;
 
-/* =========================
-   YORDAMCHI
-========================= */
+/* YORDAMCHI */
 
 function toast(message){
  const el=$("toast");
  el.textContent=String(message||"");
  el.classList.add("show");
-
  clearTimeout(toastTimer);
-
  toastTimer=setTimeout(()=>{
   el.classList.remove("show");
  },2800);
@@ -512,7 +562,6 @@ function randomBatchId(){
  if(window.crypto?.randomUUID){
   return crypto.randomUUID();
  }
-
  return "b"+Date.now()+"_"+Math.random().toString(36).slice(2);
 }
 
@@ -520,9 +569,7 @@ function showConnection(text){
  $("connection").textContent=text;
 }
 
-/* =========================
-   API
-========================= */
+/* API */
 
 async function api(path,method="GET",body=null){
 
@@ -560,9 +607,7 @@ async function api(path,method="GET",body=null){
  return data;
 }
 
-/* =========================
-   MENYU VA SAHIFALAR
-========================= */
+/* MENYU */
 
 function updateNavLayout(){
 
@@ -616,43 +661,29 @@ function showPage(name){
  }
 
  currentPage=name;
-
  updateNavLayout();
 
- if(name==="tasks"){
-  loadTasks();
- }
+ if(name==="tasks")loadTasks();
 
  if(name==="auctions"){
   loadAuctions();
   loadWonAuctions();
  }
 
- if(name==="admin"){
-  adminTab(activeAdminTab);
- }
+ if(name==="admin")adminTab(activeAdminTab);
 
- window.scrollTo({
-  top:0,
-  behavior:"smooth"
- });
+ window.scrollTo({top:0,behavior:"smooth"});
 }
 
-/* MENYU TUGMALARINI ULASH */
-
 document.querySelectorAll(".navbtn").forEach(button=>{
-
  button.addEventListener("click",()=>{
   showPage(button.dataset.page);
  });
-
 });
 
 updateNavLayout();
 
-/* =========================
-   BALANS VA ENERGIYA
-========================= */
+/* BALANS VA ENERGIYA */
 
 function visibleEnergy(){
  return Math.max(
@@ -713,9 +744,7 @@ async function refreshBalance(){
  }
 }
 
-/* =========================
-   PROFIL
-========================= */
+/* PROFIL */
 
 function profileUI(){
 
@@ -742,9 +771,7 @@ function profileUI(){
   "https://placehold.co/100x100/222/f5c542?text=5G";
 }
 
-/* =========================
-   KIRISH
-========================= */
+/* KIRISH */
 
 async function login(){
 
@@ -752,10 +779,8 @@ async function login(){
 
   if(!initData){
    showConnection("TELEGRAM KERAK");
-
    $("welcome").textContent=
     "Mini Appni Telegram bot ichidan oching.";
-
    toast("Telegram bot ichidan kiring.");
    return;
   }
@@ -773,21 +798,17 @@ async function login(){
   showConnection("ULANGAN");
 
   await refreshBalance();
-
   await checkAdmin();
 
  }catch(error){
 
   showConnection("XATO");
-
   toast("Kirish xatosi: "+error.message);
 
  }
 }
 
-/* =========================
-   TAP TIZIMI
-========================= */
+/* TAP TIZIMI */
 
 function scheduleEarn(){
 
@@ -836,7 +857,6 @@ async function sendEarn(){
  }catch(error){
 
   pending+=count;
-
   toast("Tap yuborilmadi: "+error.message);
 
  }finally{
@@ -867,16 +887,12 @@ $("coinBtn").addEventListener("click",()=>{
  }
 
  pending++;
-
  updateUI();
-
  scheduleEarn();
 
 });
 
-/* =========================
-   KUNLIK BONUS
-========================= */
+/* KUNLIK BONUS */
 
 $("dailyBtn").onclick=async()=>{
 
@@ -898,9 +914,7 @@ $("dailyBtn").onclick=async()=>{
 
 };
 
-/* =========================
-   ENERGIYA
-========================= */
+/* ENERGIYA */
 
 $("upgradeBtn").onclick=async()=>{
 
@@ -926,10 +940,7 @@ $("upgradeBtn").onclick=async()=>{
 
 };
 
-/* =========================
-   TOPSHIRIQLAR
-========================= */
-
+/* TOPSHIRIQLAR */
 
 function openTask(rawUrl){
 
@@ -1035,7 +1046,6 @@ async function loadTasks(){
  }
 }
 
-
 async function submitTask(id){
 
  try{
@@ -1045,7 +1055,6 @@ async function submitTask(id){
   });
 
   toast(data.message||"Tekshiruvga yuborildi.");
-
   loadTasks();
 
  }catch(error){
@@ -1054,10 +1063,7 @@ async function submitTask(id){
 
 }
 
-/* =========================
-   AUKSIONLAR
-========================= */
-
+/* AUKSIONLAR */
 
 async function loadAuctions(){
 
@@ -1071,10 +1077,8 @@ async function loadAuctions(){
   auctionsCache=data.auctions||[];
 
   if(!auctionsCache.length){
-
    $("auctionList").innerHTML=
     '<div class="empty">Hozircha auksion yo‘q.</div>';
-
    return;
   }
 
@@ -1149,16 +1153,12 @@ async function loadAuctions(){
   }).join("");
 
   $("auctionList").querySelectorAll("[data-auction-id]").forEach(button=>{
-
    button.addEventListener("click",()=>{
-
     placeBid(
      button.dataset.auctionId,
      Number(button.dataset.auctionMin)
     );
-
    });
-
   });
 
  }catch(error){
@@ -1170,12 +1170,7 @@ async function loadAuctions(){
 
 }
 
-
-
 async function placeBid(id,min){
-
- console.log("BID BUTTON BOSILDI",id,min);
- alert("Taklif tugmasi ishladi!");
 
  const input=$("bid_"+id);
  const amount=Number(input?.value);
@@ -1186,6 +1181,7 @@ async function placeBid(id,min){
  }
 
  try{
+
   const data=await api("/auction/bid","POST",{
    auction_id:id,
    amount:amount
@@ -1195,14 +1191,12 @@ async function placeBid(id,min){
   await loadAuctions();
 
  }catch(error){
-  alert("Xatolik: "+error.message);
+  toast("Xatolik: "+error.message);
  }
+
 }
 
-
-/* =========================
-   YUTGAN AUKSIONLAR
-========================= */
+/* YUTGAN AUKSIONLAR */
 
 async function loadWonAuctions(){
 
@@ -1216,10 +1210,8 @@ async function loadWonAuctions(){
   const list=data.auctions||data.won||[];
 
   if(!list.length){
-
    $("wonList").innerHTML=
     '<div class="empty">Hozircha yutilgan auksion yo‘q.</div>';
-
    return;
   }
 
@@ -1229,7 +1221,6 @@ async function loadWonAuctions(){
 
    return `
     <div class="item">
-
      <b>${esc(item.title||"Auksion")}</b>
 
      <p class="muted">
@@ -1248,7 +1239,6 @@ async function loadWonAuctions(){
        Qabul qildim
       </button>
      `:""}
-
     </div>
    `;
 
@@ -1276,7 +1266,6 @@ async function markAuctionReceived(id){
   });
 
   toast(data.message||"Tasdiqlandi.");
-
   loadWonAuctions();
 
  }catch(error){
@@ -1286,8 +1275,109 @@ async function markAuctionReceived(id){
 }
 
 /* =========================
-   REFERAL
+   REYTING
 ========================= */
+
+async function showLeaderboard(){
+
+ const box=$("leaderboardBox");
+ const list=$("leaderboardList");
+ const rank=$("myRank");
+ const info=$("myRankInfo");
+
+ box.classList.remove("hidden");
+
+ list.innerHTML=
+  '<div class="loader">Reyting yuklanmoqda...</div>';
+
+ try{
+
+  const data=await api("/leaderboard");
+
+  const users=data.leaderboard||[];
+
+  if(data.my_rank!==null&&data.my_rank!==undefined){
+   rank.textContent="#"+money(data.my_rank);
+  }else{
+   rank.textContent="—";
+  }
+
+  info.textContent=
+   "Balans: "+money(data.my_balance)+" COIN"+
+   " | Jami foydalanuvchilar: "+money(data.total_users);
+
+  if(!users.length){
+   list.innerHTML=
+    '<div class="empty">Reyting hali bo‘sh.</div>';
+   return;
+  }
+
+  list.innerHTML=users.map((person,index)=>{
+
+   const name=esc(
+    person.first_name||
+    person.username||
+    "Foydalanuvchi"
+   );
+
+   const username=person.username
+    ?"@"+esc(person.username)
+    :"";
+
+   const photo=String(person.photo_url||"");
+   let safePhoto="";
+
+   try{
+    const parsed=new URL(photo);
+    if(parsed.protocol==="https:"){
+     safePhoto=parsed.href;
+    }
+   }catch(e){}
+
+   const initial=esc(
+    (person.first_name||"U").slice(0,1).toUpperCase()
+   );
+
+   const avatar=safePhoto
+    ?`<img src="${esc(safePhoto)}" alt="" class="leader-avatar">`
+    :`<div class="leader-avatar leader-initial">${initial}</div>`;
+
+   return `
+    <div class="card leader-row">
+
+     <div class="leader-left">
+      ${avatar}
+
+      <div class="leader-name">
+       <b>#${money(person.rank||index+1)} ${name}</b>
+       <div class="muted">${username}</div>
+      </div>
+     </div>
+
+     <b class="reward">
+      ${money(person.balance)} COIN
+     </b>
+
+    </div>
+   `;
+
+  }).join("");
+
+ }catch(error){
+
+  list.innerHTML=
+   '<div class="empty">Reyting yuklanmadi: '+
+   esc(error.message)+
+   '</div>';
+
+ }
+
+}
+
+$("leaderboardBtn").addEventListener("click",showLeaderboard);
+$("leaderboardRefresh").addEventListener("click",showLeaderboard);
+
+/* REFERAL */
 
 async function loadReferral(){
 
@@ -1316,15 +1406,10 @@ $("copyRef").onclick=async()=>{
  try{
 
   if(navigator.clipboard?.writeText){
-
    await navigator.clipboard.writeText(value);
-
   }else{
-
    $("refLink").select();
-
    document.execCommand("copy");
-
   }
 
   toast("Havola nusxalandi.");
@@ -1335,14 +1420,11 @@ $("copyRef").onclick=async()=>{
 
 };
 
-/* =========================
-   COIN YUBORISH
-========================= */
+/* COIN YUBORISH */
 
 $("transferBtn").onclick=async()=>{
 
  const user_id=validId($("transferId").value);
-
  const amount=Number($("transferAmount").value);
 
  if(!user_id||
@@ -1372,7 +1454,6 @@ $("transferBtn").onclick=async()=>{
   });
 
   toast(data.message||"COIN yuborildi.");
-
   $("transferAmount").value="";
 
   await refreshBalance();
@@ -1383,9 +1464,7 @@ $("transferBtn").onclick=async()=>{
 
 };
 
-/* =========================
-   DO‘KON
-========================= */
+/* DO‘KON */
 
 $("shopBtn").onclick=async()=>{
 
@@ -1403,7 +1482,6 @@ $("shopBtn").onclick=async()=>{
   });
 
   toast(data.message||"Demo buyurtma yaratildi.");
-
   $("shopAmount").value="";
 
  }catch(error){
@@ -1412,9 +1490,7 @@ $("shopBtn").onclick=async()=>{
 
 };
 
-/* =========================
-   ADMIN PANEL
-========================= */
+/* ADMIN PANEL */
 
 const adminTabs=[
  "stats",
@@ -1444,7 +1520,6 @@ async function checkAdmin(){
  adminPermissions=[];
 
  $("adminNav").classList.add("hidden");
-
  updateNavLayout();
 
  try{
@@ -1477,7 +1552,6 @@ async function checkAdmin(){
 
   admin=false;
   adminPermissions=[];
-
   $("adminNav").classList.add("hidden");
 
  }finally{
@@ -1530,14 +1604,12 @@ async function adminTab(tab){
  if(!adminTabs.includes(tab))return;
 
  activeAdminTab=tab;
-
  adminShell();
 
  const content=$("adminContent");
 
  try{
 
-  /* STATISTIKA */
   if(tab==="stats"){
 
    const data=await api("/admin/stats");
@@ -1566,11 +1638,9 @@ async function adminTab(tab){
 
   }
 
-  /* TOPSHIRIQLAR */
   else if(tab==="tasks"){
 
    const data=await api("/admin/tasks");
-
    const list=data.tasks||[];
 
    content.innerHTML=`
@@ -1580,7 +1650,6 @@ async function adminTab(tab){
      <h3>Yangi topshiriq</h3>
 
      <input id="atitle" placeholder="Nomi">
-
      <textarea id="adesc" placeholder="Tavsif"></textarea>
 
      <select id="atype">
@@ -1591,7 +1660,6 @@ async function adminTab(tab){
      </select>
 
      <input id="aurl" placeholder="Havola">
-
      <input id="areward" type="number" min="1"
       placeholder="Mukofot COIN">
 
@@ -1628,12 +1696,9 @@ async function adminTab(tab){
 
   }
 
-  
-  /* TEKSHIRUV */
   else if(tab==="pending"){
 
    const data=await api("/admin/tasks/pending");
-
    const list=data.submissions||data.pending||[];
 
    content.innerHTML=list.length?
@@ -1674,22 +1739,16 @@ async function adminTab(tab){
     :'<div class="empty">Tekshiriladigan topshiriq yo‘q.</div>';
 
    content.querySelectorAll("[data-review-status]").forEach(button=>{
-
     button.addEventListener("click",()=>{
-
      reviewTask(
       button.dataset.reviewId,
       button.dataset.reviewStatus
      );
-
     });
-
    });
 
   }
 
-
-  /* FOYDALANUVCHILAR */
   else if(tab==="users"){
 
    content.innerHTML=`
@@ -1711,11 +1770,9 @@ async function adminTab(tab){
 
   }
 
-  /* AUKSION */
   else if(tab==="auctions"){
 
    const data=await api("/admin/auctions");
-
    const list=data.auctions||[];
 
    content.innerHTML=`
@@ -1725,9 +1782,7 @@ async function adminTab(tab){
      <h3>Auksion yaratish</h3>
 
      <input id="auctionTitle" placeholder="Nomi">
-
      <textarea id="auctionDesc" placeholder="Tavsif"></textarea>
-
      <input id="auctionImage"
       placeholder="Rasm URL (ixtiyoriy)">
 
@@ -1778,11 +1833,9 @@ async function adminTab(tab){
 
   }
 
-  /* BUYURTMALAR */
   else if(tab==="orders"){
 
    const data=await api("/admin/shop/orders");
-
    const list=data.orders||[];
 
    content.innerHTML=list.length?
@@ -1800,12 +1853,10 @@ async function adminTab(tab){
       </p>
 
       <select id="order_${esc(order.id)}">
-
        <option value="pending">Kutilmoqda</option>
        <option value="approved">Tasdiqlandi</option>
        <option value="rejected">Rad etildi</option>
        <option value="completed">Bajarildi</option>
-
       </select>
 
       <button class="btn small"
@@ -1821,11 +1872,9 @@ async function adminTab(tab){
 
   }
 
-  /* ADMINLAR */
   else if(tab==="admins"){
 
    const data=await api("/admin/admins");
-
    const list=data.admins||[];
 
    content.innerHTML=`
@@ -1866,11 +1915,9 @@ async function adminTab(tab){
 
   }
 
-  /* LOGLAR */
   else if(tab==="logs"){
 
    const data=await api("/admin/logs");
-
    const list=data.logs||[];
 
    content.innerHTML=list.length?
@@ -1897,22 +1944,16 @@ async function adminTab(tab){
 
 }
 
-/* =========================
-   ADMIN TOPSHIRIQ YARATISH
-========================= */
+/* ADMIN TOPSHIRIQ YARATISH */
 
 async function adminCreateTask(){
 
  const body={
 
   title:$("atitle").value.trim(),
-
   description:$("adesc").value.trim(),
-
   task_type:$("atype").value,
-
   url:$("aurl").value.trim(),
-
   reward:Number($("areward").value)
 
  };
@@ -1928,9 +1969,7 @@ async function adminCreateTask(){
  try{
 
   await api("/admin/tasks","POST",body);
-
   toast("Topshiriq yaratildi.");
-
   adminTab("tasks");
 
  }catch(error){
@@ -1953,7 +1992,6 @@ async function adminDeleteTask(id){
   );
 
   toast("Topshiriq faolsizlantirildi.");
-
   adminTab("tasks");
 
  }catch(error){
@@ -1964,9 +2002,8 @@ async function adminDeleteTask(id){
 
 /* TOPSHIRIQNI TEKSHIRISH */
 
-
 async function reviewTask(id,status){
-toast("TUGMA BOSILDI: "+id+" / "+status);
+
  if(!id){
   toast("Topshiriq ID raqami topilmadi.");
   return;
@@ -1994,11 +2031,10 @@ toast("TUGMA BOSILDI: "+id+" / "+status);
    throw new Error(data.error||data.message||"Amal bajarilmadi.");
   }
 
-  if(status==="approved"){
-   toast("Tasdiqlandi! COIN foydalanuvchiga berildi.");
-  }else{
-   toast("Rad etildi.");
-  }
+  toast(status==="approved"
+   ?"Tasdiqlandi! COIN foydalanuvchiga berildi."
+   :"Rad etildi."
+  );
 
   await adminTab("pending");
 
@@ -2010,9 +2046,7 @@ toast("TUGMA BOSILDI: "+id+" / "+status);
 
 }
 
-
 /* FOYDALANUVCHI QIDIRISH */
-
 
 async function searchUsers(){
 
@@ -2094,16 +2128,12 @@ async function searchUsers(){
    :'<div class="empty">Foydalanuvchi topilmadi.</div>';
 
   output.querySelectorAll("[data-user-action]").forEach(button=>{
-
    button.addEventListener("click",()=>{
-
     userAction(
      button.dataset.userId,
      button.dataset.userAction
     );
-
    });
-
   });
 
  }catch(error){
@@ -2115,11 +2145,10 @@ async function searchUsers(){
 
 }
 
-
 /* FOYDALANUVCHI AMALLARI */
 
 async function userAction(user_id,action){
-toast("TUGMA ISHLADI: "+action);
+
  const amount=Number($("coin_"+user_id)?.value||0);
 
  if(["add_coins","remove_coins"].includes(action)){
@@ -2142,7 +2171,6 @@ toast("TUGMA ISHLADI: "+action);
   });
 
   toast(data.message||"Amal bajarildi.");
-
   searchUsers();
 
  }catch(error){
@@ -2156,13 +2184,9 @@ toast("TUGMA ISHLADI: "+action);
 async function createAuction(){
 
  const title=$("auctionTitle").value.trim();
-
  const starts=$("auctionStart").value;
-
  const ends=$("auctionEnd").value;
-
  const startPrice=Number($("auctionPrice").value);
-
  const step=Number($("auctionStep").value||1);
 
  if(!title||!starts||!ends||
@@ -2174,7 +2198,6 @@ async function createAuction(){
  }
 
  const startMs=new Date(starts).getTime();
-
  const endMs=new Date(ends).getTime();
 
  if(!Number.isFinite(startMs)||
@@ -2188,17 +2211,11 @@ async function createAuction(){
  const body={
 
   title:title,
-
   description:$("auctionDesc").value.trim(),
-
   image_url:$("auctionImage").value.trim(),
-
   starts_at:Math.floor(startMs/1000),
-
   ends_at:Math.floor(endMs/1000),
-
   start_price:startPrice,
-
   min_increment:step
 
  };
@@ -2206,9 +2223,7 @@ async function createAuction(){
  try{
 
   const data=await api("/admin/auctions","POST",body);
-
   toast(data.message||"Auksion yaratildi.");
-
   adminTab("auctions");
 
  }catch(error){
@@ -2232,7 +2247,6 @@ async function cancelAuction(id){
   );
 
   toast(data.message||"Auksion bekor qilindi.");
-
   adminTab("auctions");
 
  }catch(error){
@@ -2256,7 +2270,6 @@ async function deliveredAuction(id){
   );
 
   toast(data.message||"Saqlandi.");
-
   adminTab("auctions");
 
  }catch(error){
@@ -2280,7 +2293,6 @@ async function updateOrder(id){
   );
 
   toast(data.message||"Buyurtma yangilandi.");
-
   adminTab("orders");
 
  }catch(error){
@@ -2316,7 +2328,6 @@ async function addAdmin(){
   });
 
   toast(data.message||"Admin qo‘shildi.");
-
   adminTab("admins");
 
  }catch(error){
@@ -2339,7 +2350,6 @@ async function removeAdmin(id){
   );
 
   toast(data.message||"Admin o‘chirildi.");
-
   adminTab("admins");
 
  }catch(error){
@@ -2348,27 +2358,22 @@ async function removeAdmin(id){
 
 }
 
-/* =========================
-   ISHGA TUSHIRISH
-========================= */
+/* ISHGA TUSHIRISH */
 
 async function start(){
 
  profileUI();
-
  updateNavLayout();
 
  if(!initData){
 
   showConnection("TELEGRAM KERAK");
-
   toast("Mini Appni Telegram bot ichidan oching.");
-
   return;
+
  }
 
  await login();
-
  await loadReferral();
 
 }
